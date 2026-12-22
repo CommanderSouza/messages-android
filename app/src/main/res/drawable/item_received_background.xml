@@ -3,11 +3,11 @@
     android:shape="rectangle">
 
     <corners
-        android:bottomLeftRadius="@dimen/small_margin"
-        android:bottomRightRadius="@dimen/big_margin"
-        android:topLeftRadius="@dimen/big_margin"
-        android:topRightRadius="@dimen/big_margin" />
+        android:bottomLeftRadius="@dimen/escale_corner_extra_small"
+        android:bottomRightRadius="@dimen/escale_corner_large"
+        android:topLeftRadius="@dimen/escale_corner_large"
+        android:topRightRadius="@dimen/escale_corner_large" />
 
-    <solid android:color="@color/activated_item_foreground" />
+    <solid android:color="@color/escale_surface_container_high" />
 
 </shape>

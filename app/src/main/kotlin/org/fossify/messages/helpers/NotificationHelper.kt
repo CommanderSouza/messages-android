@@ -171,20 +171,11 @@ class NotificationHelper(private val context: Context) {
             ).setChannelId(notificationChannelId)
         }
 
-        var shortcut = context.shortcutHelper.getShortcut(threadId)
-        if (shortcut == null) {
-            ensureBackgroundThread {
-                shortcut = context.shortcutHelper.createOrUpdateShortcut(threadId)
-                builder.setShortcutInfo(shortcut)
-                notificationManager.notify(notificationId, builder.build())
-                context.shortcutHelper.reportReceiveMessageUsage(threadId)
-            }
-        } else {
-            builder.setShortcutInfo(shortcut)
+        ensureBackgroundThread {
+            // Always made anew: Android shows its name and picture, and those of the contact may have changed
+            builder.setShortcutInfo(context.shortcutHelper.createOrUpdateShortcut(threadId))
             notificationManager.notify(notificationId, builder.build())
-            ensureBackgroundThread {
-                context.shortcutHelper.reportReceiveMessageUsage(threadId)
-            }
+            context.shortcutHelper.reportReceiveMessageUsage(threadId)
         }
     }
 

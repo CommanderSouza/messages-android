@@ -2,8 +2,6 @@ package org.fossify.messages.dialogs
 
 import android.app.DatePickerDialog
 import android.app.DatePickerDialog.OnDateSetListener
-import android.app.TimePickerDialog
-import android.app.TimePickerDialog.OnTimeSetListener
 import android.text.format.DateFormat
 import androidx.appcompat.app.AlertDialog
 import com.google.android.material.timepicker.MaterialTimePicker
@@ -14,7 +12,6 @@ import org.fossify.commons.extensions.getAlertDialogBuilder
 import org.fossify.commons.extensions.getDatePickerDialogTheme
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.getTimeFormat
-import org.fossify.commons.extensions.isDynamicTheme
 import org.fossify.commons.extensions.setupDialogStuff
 import org.fossify.commons.extensions.toast
 import org.fossify.messages.R
@@ -123,43 +120,23 @@ class ScheduleMessageDialog(
         val hourOfDay = dateTime?.hourOfDay ?: getNextHour()
         val minute = dateTime?.minuteOfHour ?: getNextMinute()
 
-        if (activity.isDynamicTheme()) {
-            val timeFormat = if (DateFormat.is24HourFormat(activity)) {
-                TimeFormat.CLOCK_24H
-            } else {
-                TimeFormat.CLOCK_12H
-            }
-
-            val timePicker = MaterialTimePicker.Builder()
-                .setTimeFormat(timeFormat)
-                .setHour(hourOfDay)
-                .setMinute(minute)
-                .build()
-
-            timePicker.addOnPositiveButtonClickListener {
-                timeSet(timePicker.hour, timePicker.minute)
-            }
-
-            timePicker.show(activity.supportFragmentManager, "")
+        val timeFormat = if (DateFormat.is24HourFormat(activity)) {
+            TimeFormat.CLOCK_24H
         } else {
-            val timeSetListener = OnTimeSetListener { _, hours, minutes -> timeSet(hours, minutes) }
-            TimePickerDialog(
-                activity,
-                activity.getDatePickerDialogTheme(),
-                timeSetListener,
-                hourOfDay,
-                minute,
-                DateFormat.is24HourFormat(activity)
-            ).apply {
-                show()
-                getButton(AlertDialog.BUTTON_NEGATIVE).apply {
-                    text = activity.getString(org.fossify.commons.R.string.cancel)
-                    setOnClickListener {
-                        dismiss()
-                    }
-                }
-            }
+            TimeFormat.CLOCK_12H
         }
+
+        val timePicker = MaterialTimePicker.Builder()
+            .setTimeFormat(timeFormat)
+            .setHour(hourOfDay)
+            .setMinute(minute)
+            .build()
+
+        timePicker.addOnPositiveButtonClickListener {
+            timeSet(timePicker.hour, timePicker.minute)
+        }
+
+        timePicker.show(activity.supportFragmentManager, "")
     }
 
     private fun dateSet(year: Int, monthOfYear: Int, dayOfMonth: Int) {

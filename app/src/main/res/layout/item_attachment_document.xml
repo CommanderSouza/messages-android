@@ -22,7 +22,7 @@
         android:id="@+id/icon"
         android:layout_width="@dimen/medium_icon_size"
         android:layout_height="@dimen/medium_icon_size"
-        android:background="@drawable/circle_background"
+        android:background="@drawable/escale_button_background"
         android:padding="@dimen/medium_margin"
         app:srcCompat="@drawable/ic_document_vector" />
 

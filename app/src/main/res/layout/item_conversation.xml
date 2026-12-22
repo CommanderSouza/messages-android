@@ -99,12 +99,14 @@
         app:layout_constraintTop_toTopOf="@id/conversation_body_short"
         tools:visibility="visible" />
 
-    <org.fossify.commons.views.MyTextView
+    <!-- A plain one: the others are recoloured as text when the page comes back -->
+    <TextView
         android:id="@+id/unread_count_badge"
         android:layout_width="@dimen/small_icon_size"
         android:layout_height="@dimen/small_icon_size"
-        android:background="@drawable/circle_background"
+        android:background="@drawable/unread_badge_background"
         android:gravity="center"
+        android:textColor="@color/escale_on_primary"
         android:textSize="@dimen/list_tertiary_text_size"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="@id/conversation_body_short"

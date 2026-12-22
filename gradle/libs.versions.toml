@@ -1,6 +1,6 @@
 [versions]
 #jetbrains
-kotlin = "2.4.20"
+kotlin = "2.3.10"
 kotlinxSerializationJson = "1.11.0"
 #KSP
 ksp = "2.3.12"
@@ -25,7 +25,7 @@ gradlePlugins-agp = "9.4.1"
 #build
 app-build-compileSDKVersion = "36"
 app-build-targetSDK = "36"
-app-build-minimumSDK = "26"
+app-build-minimumSDK = "31"
 app-build-javaVersion = "VERSION_17"
 app-build-kotlinJVMTarget = "17"
 #Helpers

@@ -6,9 +6,7 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.Filter
 import org.fossify.commons.databinding.ItemContactWithNumberBinding
-import org.fossify.commons.extensions.darkenColor
-import org.fossify.commons.extensions.getContrastColor
-import org.fossify.commons.extensions.getProperBackgroundColor
+import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.normalizeString
 import org.fossify.commons.helpers.SimpleContactsHelper
 import org.fossify.commons.models.SimpleContact
@@ -32,10 +30,10 @@ class AutoCompleteTextViewAdapter(val activity: SimpleActivity, val contacts: Ar
                 isFocusable = false
             }
 
-            val backgroundColor = activity.getProperBackgroundColor()
-            itemContactFrame.setBackgroundColor(backgroundColor.darkenColor())
-            itemContactName.setTextColor(backgroundColor.getContrastColor())
-            itemContactNumber.setTextColor(backgroundColor.getContrastColor())
+            val textColor = activity.getProperTextColor()
+            itemContactFrame.setBackgroundColor(activity.getColor(org.fossify.commons.R.color.escale_surface_container_high))
+            itemContactName.setTextColor(textColor)
+            itemContactNumber.setTextColor(textColor)
 
             if (contact != null) {
                 itemContactName.text = contact.name

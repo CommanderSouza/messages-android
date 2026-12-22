@@ -1,44 +1,57 @@
-# Fossify Messages
-<img alt="Logo" src="graphics/icon.webp" width="120" />
+# Messages
 
-<a href='https://play.google.com/store/apps/details?id=org.fossify.messages'><img alt='Get it on Google Play' src='https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png' height=80/></a> <a href="https://f-droid.org/packages/org.fossify.messages/"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on-en.svg" alt="Get it on F-Droid" height=80/></a> <a href="https://apt.izzysoft.de/fdroid/index/apk/org.fossify.messages"><img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height=80/></a>
+Messages sends and receives the SMS and MMS of an Android phone. It is a fork of
+[Fossify Messages](https://github.com/FossifyOrg/Messages), made to look and work as one with
+[Escale](https://git.disroot.org/souzaricardo/escale), a launcher,
+[Contacts](https://git.disroot.org/souzaricardo/contacts-android) and
+[Phone](https://git.disroot.org/souzaricardo/phone-android). It has no internet permission: Android itself carries MMS.
 
-Fossify Messages is your trusted messaging companion, designed to enhance your messaging experience in various ways.
+<img src="docs/screenshot.png" alt="Messages: the conversations, and one of them in the dark theme" width="620">
 
-**📱 STAY CONNECTED WITH EASE:**  
-With Fossify Messages, you can effortlessly send SMS and MMS messages to stay connected with your loved ones. Enjoy SMS/MMS based group messaging and express yourself with photos, emojis, and quick greetings.
+## Features
 
-**🚫 BLOCK UNWANTED MESSAGES:**  
-Take control of your messaging experience with a robust blocking feature, easily preventing unwanted messages, even from unknown contacts. You can also export and import blocked numbers for hassle-free backup. Additionally, customize your experience by preventing messages with specific words or phrases from reaching your inbox.
+- **SMS and MMS**, alone or in groups, with photos, videos, audio, files and contacts, and two SIM cards.
+- **Scheduled messages**, sent at the time you pick, with their attachments.
+- **Notifications** with the sender's name and picture, a reply field and "Mark as Read". The conversation on the
+  screen sends none.
+- **Archive, recycle bin, pinned conversations** and search.
+- **Blocked numbers and words**, and a PIN, pattern or fingerprint for the app.
+- **Export and import** of all messages.
+- **Private contacts** from Contacts, by name, if you allow it there.
+- **Colours and corners** from Escale when it is the launcher, else the phone's dynamic colours. Notifications have
+  them too.
+- **In Escale**: a widget with the latest conversations, and conversations and messages in the search. What is
+  archived, blocked or in the recycle bin is never shared, and nothing is while the whole app has a lock.
 
-**🔒 EFFORTLESS SMS BACKUP:**  
-Say goodbye to worries about losing important messages. Fossify Messages offers convenient SMS backup functionality by allowing you to export and import your messages. This feature ensures that you can easily switch devices without losing your valuable conversations.
+What differs from Fossify Messages: the look above, Material Symbols icons, a new icon and name, and no colour
+settings, donation pages or rating prompts. The rest follows its releases.
 
-**🚀 LIGHTNING-FAST AND LIGHTWEIGHT:**  
-Despite its powerful features, Fossify Messages boasts a remarkably small app size, making it quick and easy to download and install. Experience speed and efficiency while enjoying the peace of mind that comes with SMS backup.
+## Set up
 
-**🔐 ENHANCED PRIVACY:**  
-Customize what appears on your lock screen for added privacy. Choose to display only the sender, message content, or nothing at all. Your messages are in your control.
+Open it once and make it the default SMS app when it asks. Scheduled messages also need Android's "Alarms &
+reminders" permission, which it asks for with the first one. Install Contacts too for private contacts.
 
-**🔍 EFFICIENT MESSAGE SEARCH:**  
-Say goodbye to endless scrolling through conversations. Fossify Messages simplifies message retrieval with a quick and efficient search feature. Find what you need, when you need it.
+## Build
 
-**🌈 MODERN DESIGN & USER-FRIENDLY INTERFACE:**  
-Enjoy a clean, modern design with a user-friendly interface. The app features a material design and a dark theme option, providing a visually appealing and comfortable user experience.
+```sh
+git clone --recurse-submodules https://git.disroot.org/souzaricardo/messages-android.git
+cd messages-android
+mise exec -- gradle assembleDebug
+```
 
-**🌐 OPEN-SOURCE TRANSPARENCY:**  
-Your privacy is a top priority. Fossify Messages operates without requiring an internet connection, guaranteeing message security and stability. Our app is completely free of ads and does not request unnecessary permissions. Moreover, it is fully open-source, providing you with peace of mind, as you have access to the source code for security and privacy audits.
+`commons/` is [escale-commons](https://git.disroot.org/souzaricardo/escale-commons), a fork of Fossify's shared
+library, built together with the app. `fish tools/release.fish` publishes the version in `gradle.properties`,
+signed with the key in `~/.secrets/`.
 
-Make the switch to Fossify Messages and experience messaging the way it should be – private, efficient, and user-friendly. Download now and join our community committed to safeguarding your messaging experience.
+## License
 
-➡️ Explore more Fossify apps: https://www.fossify.org<br>
-➡️ Open-Source Code: https://www.github.com/FossifyOrg<br>
-➡️ Join the community on Reddit: https://www.reddit.com/r/Fossify<br>
-➡️ Connect on Telegram: https://t.me/Fossify
+GPL-3.0-or-later. See [LICENSE](LICENSE).
 
-<div align="center">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US.png" width="30%">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_en-US.png" width="30%">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_en-US.png" width="30%">
-</div>
+## Credits
 
+- [Fossify Messages and Commons](https://github.com/FossifyOrg) (GPL-3.0) by Naveen Singh and everyone who
+  helps: nearly all of this app.
+- [Simple SMS Messenger](https://github.com/SimpleMobileTools/Simple-SMS-Messenger) (GPL-3.0) by Tibor Kaputa: where
+  Fossify's began.
+- [Material Symbols](https://github.com/google/material-design-icons) (Apache-2.0): the icons.
+- The libraries both use are listed in the app, under About, Third-party licences.

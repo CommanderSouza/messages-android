@@ -8,7 +8,6 @@ import android.content.Intent
 import android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION
 import android.content.Intent.FLAG_GRANT_WRITE_URI_PERMISSION
 import android.content.res.ColorStateList
-import android.graphics.drawable.LayerDrawable
 import android.net.Uri
 import android.os.Bundle
 import android.provider.ContactsContract
@@ -38,7 +37,6 @@ import android.widget.LinearLayout.LayoutParams
 import android.widget.RelativeLayout
 import android.widget.Toast
 import androidx.annotation.StringRes
-import androidx.appcompat.content.res.AppCompatResources
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.net.toUri
@@ -50,19 +48,19 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import java.io.File
 import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.dialogs.PermissionRequiredDialog
 import org.fossify.commons.dialogs.RadioGroupDialog
+import org.fossify.commons.escale.getSimColor
 import org.fossify.commons.extensions.addBlockedNumber
 import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beVisible
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.copyToClipboard
-import org.fossify.commons.extensions.darkenColor
 import org.fossify.commons.extensions.formatDate
 import org.fossify.commons.extensions.getBottomNavigationBackgroundColor
-import org.fossify.commons.extensions.getContrastColor
 import org.fossify.commons.extensions.getFilenameFromPath
 import org.fossify.commons.extensions.getFilenameFromUri
 import org.fossify.commons.extensions.getMyContactsCursor
@@ -73,7 +71,6 @@ import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.getTextSize
 import org.fossify.commons.extensions.hideKeyboard
 import org.fossify.commons.extensions.insetsController
-import org.fossify.commons.extensions.isDynamicTheme
 import org.fossify.commons.extensions.isVisible
 import org.fossify.commons.extensions.launchActivityIntent
 import org.fossify.commons.extensions.maybeShowNumberPickerDialog
@@ -200,7 +197,6 @@ import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
 import org.joda.time.DateTime
-import java.io.File
 
 class ThreadActivity : SimpleActivity() {
     private var threadId = 0L
@@ -284,6 +280,7 @@ class ThreadActivity : SimpleActivity() {
         )
 
         isActivityVisible = true
+        visibleThreadId = threadId
 
         notificationManager.cancel(threadId.hashCode())
 
@@ -307,7 +304,7 @@ class ThreadActivity : SimpleActivity() {
             markThreadMessagesRead(threadId)
         }
 
-        val bottomBarColor = getBottomBarColor()
+        val bottomBarColor = getBottomNavigationBackgroundColor()
         binding.messageHolder.root.setBackgroundColor(bottomBarColor)
         binding.shortCodeHolder.root.setBackgroundColor(bottomBarColor)
     }
@@ -317,6 +314,7 @@ class ThreadActivity : SimpleActivity() {
         saveDraftMessage()
         bus?.post(Events.RefreshConversations())
         isActivityVisible = false
+        visibleThreadId = 0L
     }
 
     override fun onStop() {
@@ -859,9 +857,9 @@ class ThreadActivity : SimpleActivity() {
         val textColor = getProperTextColor()
 
         binding.messageHolder.apply {
-            threadSendMessage.setTextColor(textColor)
+            threadSendMessage.setTextColor(getProperPrimaryColor())
             threadSendMessage.compoundDrawables.forEach {
-                it?.applyColorFilter(textColor)
+                it?.applyColorFilter(getProperPrimaryColor())
             }
 
             confirmManageContacts.applyColorFilter(textColor)
@@ -969,7 +967,7 @@ class ThreadActivity : SimpleActivity() {
             scrollToBottomFab.setOnClickListener {
                 scrollToBottom()
             }
-            scrollToBottomFab.backgroundTintList = ColorStateList.valueOf(getBottomBarColor())
+            scrollToBottomFab.backgroundTintList = ColorStateList.valueOf(getBottomNavigationBackgroundColor())
             scrollToBottomFab.applyColorFilter(textColor)
         }
 
@@ -1072,6 +1070,11 @@ class ThreadActivity : SimpleActivity() {
         }
     }
 
+    private fun colorSelectedSim() {
+        val sim = availableSIMCards.getOrNull(currentSIMCardIndex) ?: return
+        binding.messageHolder.threadSelectSimIcon.applyColorFilter(getSimColor(sim.id))
+    }
+
     @SuppressLint("MissingPermission")
     private fun setupSIMSelector() {
         val availableSIMs = subscriptionManagerCompat().activeSubscriptionInfoList ?: return
@@ -1097,7 +1100,6 @@ class ThreadActivity : SimpleActivity() {
             }
 
             currentSIMCardIndex = getProperSimIndex(availableSIMs, numbers)
-            binding.messageHolder.threadSelectSimIcon.applyColorFilter(getProperTextColor())
             binding.messageHolder.threadSelectSimIcon.beVisible()
             binding.messageHolder.threadSelectSimNumber.beVisible()
 
@@ -1107,6 +1109,7 @@ class ThreadActivity : SimpleActivity() {
                     val currentSIMCard = availableSIMCards[currentSIMCardIndex]
                     @SuppressLint("SetTextI18n")
                     binding.messageHolder.threadSelectSimNumber.text = currentSIMCard.id.toString()
+                    colorSelectedSim()
                     val currentSubscriptionId = currentSIMCard.subscriptionId
                     numbers.forEach {
                         config.saveUseSIMIdAtNumber(it, currentSubscriptionId)
@@ -1115,9 +1118,7 @@ class ThreadActivity : SimpleActivity() {
                 }
             }
 
-            binding.messageHolder.threadSelectSimNumber.setTextColor(
-                getProperTextColor().getContrastColor()
-            )
+            colorSelectedSim()
             try {
                 @SuppressLint("SetTextI18n")
                 binding.messageHolder.threadSelectSimNumber.text =
@@ -1247,23 +1248,10 @@ class ThreadActivity : SimpleActivity() {
     }
 
     private fun showSelectedContacts() {
-        val properPrimaryColor = getProperPrimaryColor()
-
         val views = ArrayList<View>()
         participants.forEach { contact ->
             ItemSelectedContactBinding.inflate(layoutInflater).apply {
-                val selectedContactBg =
-                    AppCompatResources.getDrawable(
-                        this@ThreadActivity,
-                        R.drawable.item_selected_contact_background
-                    )
-                (selectedContactBg as LayerDrawable).findDrawableByLayerId(R.id.selected_contact_bg)
-                    .applyColorFilter(properPrimaryColor)
-                selectedContactHolder.background = selectedContactBg
-
                 selectedContactName.text = contact.name
-                selectedContactName.setTextColor(properPrimaryColor.getContrastColor())
-                selectedContactRemove.applyColorFilter(properPrimaryColor.getContrastColor())
 
                 selectedContactRemove.setOnClickListener {
                     if (contact.rawId != participants.first().rawId) {
@@ -1862,9 +1850,6 @@ class ThreadActivity : SimpleActivity() {
         refreshedSinceSent = true
         allMessagesFetched = false
 
-        if (isActivityVisible) {
-            notificationManager.cancel(threadId.hashCode())
-        }
 
         val messageSnapshot = messages.toSortedMessages()
         val lastMaxId = messageSnapshot.filterNot { it.isScheduled }.maxByOrNull { it.id }?.id ?: 0L
@@ -1987,7 +1972,7 @@ class ThreadActivity : SimpleActivity() {
 
     private fun setupScheduleSendUi() = binding.messageHolder.apply {
         val textColor = getProperTextColor()
-        scheduledMessageHolder.background.applyColorFilter(getProperPrimaryColor().darkenColor())
+        scheduledMessageHolder.background.applyColorFilter(getColor(org.fossify.commons.R.color.escale_outline_variant))
         scheduledMessageIcon.applyColorFilter(textColor)
         scheduledMessageButton.apply {
             setTextColor(textColor)
@@ -2037,7 +2022,7 @@ class ThreadActivity : SimpleActivity() {
             R.drawable.ic_send_vector
         }
         ResourcesCompat.getDrawable(resources, drawableResId, theme)?.apply {
-            applyColorFilter(getProperTextColor())
+            applyColorFilter(getProperPrimaryColor())
             binding.messageHolder.threadSendMessage.setCompoundDrawablesWithIntrinsicBounds(
                 null, this, null, null
             )
@@ -2056,7 +2041,7 @@ class ThreadActivity : SimpleActivity() {
             read = false,
             threadId = threadId,
             isMMS = isMmsMessage(text),
-            attachment = MessageAttachment(messageId, text, buildMessageAttachments(messageId)),
+            attachment = MessageAttachment(messageId, text, buildMessageAttachments(messageId).onEach(::keepAttachment)),
             senderPhoneNumber = "",
             senderName = "",
             senderPhotoUri = "",
@@ -2069,17 +2054,18 @@ class ThreadActivity : SimpleActivity() {
         .map { Attachment(null, messageId, it.uri.toString(), it.mimetype, 0, 0, it.filename) }
         .toArrayList()
 
+    /** Copies a file of another app, which cannot be read any more once this app has been restarted. */
+    private fun keepAttachment(attachment: Attachment) {
+        val uri = attachment.getUri()
+        if (uri.authority == "$packageName.provider") return
+        val copy = File(getAttachmentsDir(), "${generateRandomId()}-${attachment.filename.substringAfterLast('/')}")
+        contentResolver.openInputStream(uri)?.use { input -> copy.outputStream().use { input.copyTo(it) } } ?: return
+        attachment.uriString = getMyFileUri(copy).toString()
+    }
+
     private fun setupAttachmentPickerView() = binding.messageHolder.attachmentPicker.apply {
-        val buttonColors = arrayOf(
-            org.fossify.commons.R.color.md_red_500,
-            org.fossify.commons.R.color.md_brown_500,
-            org.fossify.commons.R.color.md_pink_500,
-            org.fossify.commons.R.color.md_purple_500,
-            org.fossify.commons.R.color.md_teal_500,
-            org.fossify.commons.R.color.md_green_500,
-            org.fossify.commons.R.color.md_indigo_500,
-            org.fossify.commons.R.color.md_blue_500
-        ).map { ResourcesCompat.getColor(resources, it, theme) }
+        val iconBackground = getColor(org.fossify.commons.R.color.escale_secondary_container)
+        val iconColor = getColor(org.fossify.commons.R.color.escale_on_secondary_container)
         arrayOf(
             choosePhotoIcon,
             chooseVideoIcon,
@@ -2089,10 +2075,9 @@ class ThreadActivity : SimpleActivity() {
             pickFileIcon,
             pickContactIcon,
             scheduleMessageIcon
-        ).forEachIndexed { index, icon ->
-            val iconColor = buttonColors[index]
-            icon.background.applyColorFilter(iconColor)
-            icon.applyColorFilter(iconColor.getContrastColor())
+        ).forEach { icon ->
+            icon.background.applyColorFilter(iconBackground)
+            icon.applyColorFilter(iconColor)
         }
 
         val textColor = getProperTextColor()
@@ -2168,12 +2153,6 @@ class ThreadActivity : SimpleActivity() {
             .start()
     }
 
-    private fun getBottomBarColor() = if (isDynamicTheme()) {
-        resources.getColor(org.fossify.commons.R.color.you_bottom_bar_color)
-    } else {
-        getBottomNavigationBackgroundColor()
-    }
-
     fun setupMessagingEdgeToEdge() {
         ViewCompat.setOnApplyWindowInsetsListener(
             binding.messageHolder.threadTypeMessage
@@ -2200,6 +2179,11 @@ class ThreadActivity : SimpleActivity() {
     }
 
     companion object {
+        /** The conversation on the screen, which needs no notifications, or 0. */
+        @Volatile
+        var visibleThreadId = 0L
+            private set
+
         private const val TYPE_EDIT = 14
         private const val TYPE_SEND = 15
         private const val TYPE_DELETE = 16

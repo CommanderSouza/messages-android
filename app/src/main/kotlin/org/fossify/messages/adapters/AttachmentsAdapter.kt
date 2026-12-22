@@ -23,7 +23,6 @@ import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beVisible
 import org.fossify.commons.extensions.beVisibleIf
-import org.fossify.commons.extensions.darkenColor
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.onGlobalLayout
 import org.fossify.commons.extensions.toast
@@ -46,6 +45,7 @@ import org.fossify.messages.helpers.AudioPlayerManager
 import org.fossify.messages.helpers.EXTRA_VCARD_URI
 import org.fossify.messages.helpers.FILE_SIZE_NONE
 import org.fossify.messages.helpers.ImageCompressor
+import org.fossify.messages.helpers.colorRemoveButton
 import org.fossify.messages.helpers.setupAudioPreview
 import org.fossify.messages.helpers.setupDocumentPreview
 import org.fossify.messages.helpers.setupVCardPreview
@@ -161,14 +161,14 @@ class AttachmentsAdapter(
 
     private fun setupMediaPreview(binding: ItemAttachmentMediaPreviewBinding, attachment: AttachmentSelection) {
         binding.apply {
-            mediaAttachmentHolder.background.applyColorFilter(primaryColor.darkenColor())
+            mediaAttachmentHolder.background.applyColorFilter(activity.getColor(org.fossify.commons.R.color.escale_outline_variant))
             mediaAttachmentHolder.setOnClickListener {
                 activity.launchViewIntent(attachment.uri, attachment.mimetype, attachment.filename)
             }
 
             removeAttachmentButtonHolder.removeAttachmentButton.apply {
                 beVisible()
-                background.applyColorFilter(primaryColor)
+                colorRemoveButton()
                 setOnClickListener {
                     removeAttachment(attachment)
                 }
@@ -211,7 +211,7 @@ class AttachmentsAdapter(
     }
 
     private fun loadMediaPreview(binding: ItemAttachmentMediaPreviewBinding, attachment: AttachmentSelection) {
-        val roundedCornersRadius = resources.getDimension(org.fossify.commons.R.dimen.activity_margin).toInt()
+        val roundedCornersRadius = resources.getDimensionPixelSize(org.fossify.commons.R.dimen.escale_corner_large).coerceAtLeast(1)
         val size = resources.getDimension(R.dimen.attachment_preview_size).toInt()
 
         val options = RequestOptions()

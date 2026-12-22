@@ -30,8 +30,7 @@
             android:layout_width="@dimen/medium_icon_size"
             android:layout_height="@dimen/medium_icon_size"
             android:layout_gravity="center"
-            android:background="@drawable/circle_background"
-            android:backgroundTint="@color/colorPrimary"
+            android:background="@drawable/escale_button_background"
             android:padding="@dimen/medium_margin"
             android:src="@drawable/ic_image_vector" />
 
@@ -62,8 +61,7 @@
             android:layout_width="@dimen/medium_icon_size"
             android:layout_height="@dimen/medium_icon_size"
             android:layout_gravity="center"
-            android:background="@drawable/circle_background"
-            android:backgroundTint="@color/colorPrimary"
+            android:background="@drawable/escale_button_background"
             android:padding="@dimen/medium_margin"
             android:src="@drawable/ic_video_camera_vector" />
 
@@ -94,8 +92,7 @@
             android:layout_width="@dimen/medium_icon_size"
             android:layout_height="@dimen/medium_icon_size"
             android:layout_gravity="center"
-            android:background="@drawable/circle_background"
-            android:backgroundTint="@color/colorPrimary"
+            android:background="@drawable/escale_button_background"
             android:padding="@dimen/medium_margin"
             android:src="@drawable/ic_camera_vector" />
 
@@ -126,8 +123,7 @@
             android:layout_width="@dimen/medium_icon_size"
             android:layout_height="@dimen/medium_icon_size"
             android:layout_gravity="center"
-            android:background="@drawable/circle_background"
-            android:backgroundTint="@color/colorPrimary"
+            android:background="@drawable/escale_button_background"
             android:padding="@dimen/medium_margin"
             android:src="@drawable/ic_videocam_vector" />
 
@@ -158,8 +154,7 @@
             android:layout_width="@dimen/medium_icon_size"
             android:layout_height="@dimen/medium_icon_size"
             android:layout_gravity="center"
-            android:background="@drawable/circle_background"
-            android:backgroundTint="@color/colorPrimary"
+            android:background="@drawable/escale_button_background"
             android:padding="@dimen/medium_margin"
             android:src="@drawable/ic_microphone_vector" />
 
@@ -191,8 +186,7 @@
             android:layout_width="@dimen/medium_icon_size"
             android:layout_height="@dimen/medium_icon_size"
             android:layout_gravity="center"
-            android:background="@drawable/circle_background"
-            android:backgroundTint="@color/colorPrimary"
+            android:background="@drawable/escale_button_background"
             android:padding="@dimen/medium_margin"
             android:src="@drawable/ic_document_vector" />
 
@@ -224,8 +218,7 @@
             android:layout_width="@dimen/medium_icon_size"
             android:layout_height="@dimen/medium_icon_size"
             android:layout_gravity="center"
-            android:background="@drawable/circle_background"
-            android:backgroundTint="@color/colorPrimary"
+            android:background="@drawable/escale_button_background"
             android:padding="@dimen/medium_margin"
             android:src="@drawable/ic_person_vector" />
 
@@ -256,8 +249,7 @@
             android:layout_width="@dimen/medium_icon_size"
             android:layout_height="@dimen/medium_icon_size"
             android:layout_gravity="center"
-            android:background="@drawable/circle_background"
-            android:backgroundTint="@color/colorPrimary"
+            android:background="@drawable/escale_button_background"
             android:padding="@dimen/medium_margin"
             android:src="@drawable/ic_clock_vector" />
 

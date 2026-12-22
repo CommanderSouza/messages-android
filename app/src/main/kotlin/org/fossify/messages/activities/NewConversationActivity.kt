@@ -13,7 +13,6 @@ import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beVisible
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getColorStateList
-import org.fossify.commons.extensions.getContrastColor
 import org.fossify.commons.extensions.getMyContactsCursor
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getProperTextColor
@@ -131,7 +130,7 @@ class NewConversationActivity : SimpleActivity() {
         binding.contactsLetterFastscroller.textColor = getProperTextColor().getColorStateList()
         binding.contactsLetterFastscroller.pressedTextColor = properPrimaryColor
         binding.contactsLetterFastscrollerThumb.setupWithFastScroller(binding.contactsLetterFastscroller)
-        binding.contactsLetterFastscrollerThumb.textColor = properPrimaryColor.getContrastColor()
+        binding.contactsLetterFastscrollerThumb.textColor = getColor(org.fossify.commons.R.color.escale_on_primary)
         binding.contactsLetterFastscrollerThumb.thumbColor = properPrimaryColor.getColorStateList()
     }
 

@@ -50,6 +50,7 @@ import org.fossify.commons.helpers.isQPlus
 import org.fossify.commons.models.PhoneNumber
 import org.fossify.commons.models.SimpleContact
 import org.fossify.messages.R
+import org.fossify.messages.activities.ThreadActivity
 import org.fossify.messages.databases.MessagesDatabase
 import org.fossify.messages.helpers.AttachmentUtils.parseAttachmentNames
 import org.fossify.messages.helpers.Config
@@ -348,9 +349,12 @@ fun Context.getUnreadCountsByThread(): Map<Long, Int> {
     return result
 }
 
+fun Context.getPrivateContacts(): ArrayList<SimpleContact> =
+    MyContactsContentProvider.getSimpleContacts(this, getMyContactsCursor(favoritesOnly = false, withPhoneNumbersOnly = true))
+
 fun Context.getConversations(
     threadId: Long? = null,
-    privateContacts: ArrayList<SimpleContact> = ArrayList(),
+    privateContacts: ArrayList<SimpleContact> = getPrivateContacts(),
 ): ArrayList<Conversation> {
     val archiveAvailable = config.isArchiveAvailable
 
@@ -812,10 +816,16 @@ fun Context.getNameAndPhotoFromPhoneNumber(number: String): NamePhoto {
         }
     } catch (_: Exception) {
         NamePhoto(number, null)
-    }
+    }.takeIf { it.name != number } ?: getPrivateNameAndPhoto(number)
 
     MessagingCache.namePhoto.put(number, result)
     return result
+}
+
+/** The number alone, unless the app Contacts keeps it to itself and shares it. */
+private fun Context.getPrivateNameAndPhoto(number: String): NamePhoto {
+    val contact = getPrivateContacts().firstOrNull { it.doesHavePhoneNumber(number) }
+    return NamePhoto(contact?.name ?: number, contact?.photoUri?.ifEmpty { null })
 }
 
 fun Context.insertNewSMS(
@@ -1068,6 +1078,7 @@ fun Context.showReceivedMessageNotification(
     threadId: Long,
     bitmap: Bitmap?,
 ) {
+    if (threadId == ThreadActivity.visibleThreadId) return
     Handler(Looper.getMainLooper()).post {
         notificationHelper.showMessageNotification(
             messageId = messageId,

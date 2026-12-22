@@ -5,6 +5,7 @@ import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.provider.ContactsContract
+import local.messages.android.ShareWithEscale
 import org.fossify.commons.FossifyApp
 import org.fossify.commons.extensions.hasPermission
 import org.fossify.commons.helpers.PERMISSION_READ_CONTACTS
@@ -30,6 +31,7 @@ class App : FossifyApp() {
             }
         }
 
+        ShareWithEscale.follow(this)
         ensureBackgroundThread {
             rescheduleAllScheduledMessages()
         }

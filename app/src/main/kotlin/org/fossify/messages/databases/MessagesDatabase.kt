@@ -46,11 +46,12 @@ abstract class MessagesDatabase : RoomDatabase() {
     abstract fun DraftsDao(): DraftsDao
 
     companion object {
+        @Volatile
         private var db: MessagesDatabase? = null
 
         fun getInstance(context: Context): MessagesDatabase {
             if (db == null) {
-                synchronized(MessagesDatabase::class) {
+                synchronized(this) {
                     if (db == null) {
                         db = Room.databaseBuilder(
                             context = context.applicationContext,

@@ -4,6 +4,15 @@
 
     <style name="roundedImageView" parent="">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">@dimen/normal_margin</item>
+        <item name="cornerSize">@dimen/escale_corner_large</item>
+    </style>
+
+    <style name="OverflowMenuIconStyle">
+        <item name="srcCompat">@drawable/ic_three_dots_vector</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:paddingStart">@dimen/activity_margin</item>
+        <item name="android:paddingTop">@dimen/normal_margin</item>
+        <item name="android:paddingEnd">@dimen/activity_margin</item>
+        <item name="android:paddingBottom">@dimen/normal_margin</item>
     </style>
 </resources>

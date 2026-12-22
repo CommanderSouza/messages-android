@@ -146,7 +146,7 @@
         app:layout_constraintStart_toStartOf="@id/thread_select_sim_icon"
         app:layout_constraintTop_toTopOf="@id/thread_select_sim_icon"
         tools:text="1"
-        tools:textColor="@color/dark_grey"
+        android:textColor="@color/escale_surface_container"
         tools:visibility="visible" />
 
     <org.fossify.commons.views.MyTextView
