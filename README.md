@@ -2,9 +2,9 @@
 
 Messages sends and receives the SMS and MMS of an Android phone. It is a fork of
 [Fossify Messages](https://github.com/FossifyOrg/Messages), made to look and work as one with
-[Escale](https://git.disroot.org/souzaricardo/escale), a launcher,
-[Contacts](https://git.disroot.org/souzaricardo/contacts-android) and
-[Phone](https://git.disroot.org/souzaricardo/phone-android). It has no internet permission: Android itself carries MMS.
+[Escale](https://github.com/CommanderSouza/escale), a launcher,
+[Contacts](https://github.com/CommanderSouza/contacts-android) and
+[Phone](https://github.com/CommanderSouza/phone-android). It has no internet permission: Android itself carries MMS.
 
 <img src="docs/screenshot.png" alt="Messages: the conversations, and one of them in the dark theme" width="620">
 
@@ -34,12 +34,12 @@ reminders" permission, which it asks for with the first one. Install Contacts to
 ## Build
 
 ```sh
-git clone --recurse-submodules https://git.disroot.org/souzaricardo/messages-android.git
+git clone --recurse-submodules https://github.com/CommanderSouza/messages-android.git
 cd messages-android
 mise exec -- gradle assembleDebug
 ```
 
-`commons/` is [escale-commons](https://git.disroot.org/souzaricardo/escale-commons), a fork of Fossify's shared
+`commons/` is [escale-commons](https://github.com/CommanderSouza/escale-commons), a fork of Fossify's shared
 library, built together with the app. `fish tools/release.fish` publishes the version in `gradle.properties`,
 signed with the key in `~/.secrets/`.
 
