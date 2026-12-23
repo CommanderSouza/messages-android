@@ -6,7 +6,7 @@ Messages sends and receives the SMS and MMS of an Android phone. It is a fork of
 [Contacts](https://github.com/CommanderSouza/contacts-android) and
 [Phone](https://github.com/CommanderSouza/phone-android). It has no internet permission: Android itself carries MMS.
 
-<img src="docs/screenshot.png" alt="Messages: the conversations, and one of them in the dark theme" width="620">
+<img src="docs/screenshot.png" alt="Messages: the conversations, and the settings in the dark theme" width="480">
 
 ## Features
 
