@@ -8,8 +8,15 @@ import android.content.Context
 import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.captureRoboImage
+import org.fossify.messages.activities.ConversationDetailsActivity
 import org.fossify.messages.activities.MainActivity
+import org.fossify.messages.activities.NewConversationActivity
 import org.fossify.messages.activities.SettingsActivity
+import org.fossify.messages.activities.ThreadActivity
+import org.fossify.messages.extensions.conversationsDB
+import org.fossify.messages.helpers.THREAD_ID
+import org.fossify.messages.helpers.THREAD_TITLE
+import org.fossify.messages.models.Conversation
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -36,14 +43,13 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
         if (dark) RuntimeEnvironment.setQualifiers("+night")
         shadowOf(context as Application).grantPermissions(
             Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS, Manifest.permission.READ_SMS,
-            Manifest.permission.SEND_SMS, Manifest.permission.RECEIVE_SMS, Manifest.permission.POST_NOTIFICATIONS,
+            Manifest.permission.SEND_SMS, Manifest.permission.RECEIVE_SMS, Manifest.permission.READ_PHONE_STATE, Manifest.permission.POST_NOTIFICATIONS,
         )
         SampleLook.use(context, corner)
-        // Messages works only as the default SMS app; its list starts from the cached conversations.
+        // Messages works only as the default SMS app; its list mirrors Android's message store.
         val roles = context.getSystemService(android.app.role.RoleManager::class.java)
         shadowOf(roles).addAvailableRole(android.app.role.RoleManager.ROLE_SMS)
         shadowOf(roles).addHeldRole(android.app.role.RoleManager.ROLE_SMS)
-        // The list mirrors Android's SMS store, which is empty on the JVM, so it shows its empty state.
     }
 
     private fun settle() = repeat(40) { shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(100)); Thread.sleep(60) }
@@ -65,8 +71,36 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
         activity.window.decorView.captureRoboImage("src/test/screenshots/${file}_$name.png")
     }
 
+    /** With no message store the list shows its empty state. */
     @Test
-    fun main() = shoot("main", Robolectric.buildActivity(MainActivity::class.java).setup().get())
+    fun empty() = shoot("empty", Robolectric.buildActivity(MainActivity::class.java).setup().get())
+
+    @Test
+    fun main() = with(SampleMessages) { use(); shoot("main", Robolectric.buildActivity(MainActivity::class.java).setup().get()) }
+
+    private fun thread(activity: Class<out Activity>): Activity {
+        SampleMessages.use()
+        val ana = Conversation(1, "Perfect", (System.currentTimeMillis() / 1000).toInt(), true, "Ana Lima", "", false, "+5535991230001")
+        kotlin.concurrent.thread { context.conversationsDB.insertOrUpdate(ana) }.join()
+        return Robolectric.buildActivity(activity, android.content.Intent(context, activity).putExtra(THREAD_ID, 1L).putExtra(THREAD_TITLE, "Ana Lima")).setup().get()
+    }
+
+    @Test
+    fun conversation() = shoot("conversation", thread(ThreadActivity::class.java))
+
+    @Test
+    fun attachments() {
+        val activity = thread(ThreadActivity::class.java)
+        settle()
+        activity.findViewById<android.view.View>(R.id.thread_add_attachment).performClick()
+        shoot("attachments", activity)
+    }
+
+    @Test
+    fun details() = shoot("details", thread(ConversationDetailsActivity::class.java))
+
+    @Test
+    fun compose() = shoot("compose", thread(NewConversationActivity::class.java))
 
     @Test
     fun settings() = shoot("settings", Robolectric.buildActivity(SettingsActivity::class.java).setup().get())
