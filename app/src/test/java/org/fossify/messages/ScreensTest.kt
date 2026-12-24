@@ -5,6 +5,7 @@ import android.Manifest
 import android.app.Activity
 import android.app.Application
 import android.content.Context
+import android.content.Intent
 import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -17,6 +18,7 @@ import org.fossify.messages.extensions.conversationsDB
 import org.fossify.messages.helpers.THREAD_ID
 import org.fossify.messages.helpers.THREAD_TITLE
 import org.fossify.messages.models.Conversation
+import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -24,6 +26,7 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.Robolectric
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -52,6 +55,15 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
         shadowOf(roles).addHeldRole(android.app.role.RoleManager.ROLE_SMS)
     }
 
+    private val started = mutableListOf<ActivityController<out Activity>>()
+
+    private fun start(activity: Class<out Activity>, intent: Intent = Intent(context, activity)): Activity =
+        Robolectric.buildActivity(activity, intent).also { started += it }.setup().get()
+
+    /** A screen left open would lay its list out again during the next test, and fail there. */
+    @After
+    fun close() = started.forEach { it.close() }
+
     private fun settle() = repeat(40) { shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(100)); Thread.sleep(60) }
 
     private fun shoot(file: String, activity: Activity) {
@@ -73,16 +85,16 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
 
     /** With no message store the list shows its empty state. */
     @Test
-    fun empty() = shoot("empty", Robolectric.buildActivity(MainActivity::class.java).setup().get())
+    fun empty() = shoot("empty", start(MainActivity::class.java))
 
     @Test
-    fun main() = with(SampleMessages) { use(); shoot("main", Robolectric.buildActivity(MainActivity::class.java).setup().get()) }
+    fun main() = with(SampleMessages) { use(); shoot("main", start(MainActivity::class.java)) }
 
     private fun thread(activity: Class<out Activity>): Activity {
         SampleMessages.use()
         val ana = Conversation(1, "Perfect", (System.currentTimeMillis() / 1000).toInt(), true, "Ana Lima", "", false, "+5535991230001")
         kotlin.concurrent.thread { context.conversationsDB.insertOrUpdate(ana) }.join()
-        return Robolectric.buildActivity(activity, android.content.Intent(context, activity).putExtra(THREAD_ID, 1L).putExtra(THREAD_TITLE, "Ana Lima")).setup().get()
+        return start(activity, Intent(context, activity).putExtra(THREAD_ID, 1L).putExtra(THREAD_TITLE, "Ana Lima"))
     }
 
     @Test
@@ -103,7 +115,7 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
     fun compose() = shoot("compose", thread(NewConversationActivity::class.java))
 
     @Test
-    fun settings() = shoot("settings", Robolectric.buildActivity(SettingsActivity::class.java).setup().get())
+    fun settings() = shoot("settings", start(SettingsActivity::class.java))
 
     companion object {
         @JvmStatic
