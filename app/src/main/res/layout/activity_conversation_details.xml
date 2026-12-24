@@ -110,8 +110,7 @@
             <org.fossify.commons.views.MyRecyclerView
                 android:id="@+id/participants_recyclerview"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginTop="@dimen/medium_margin"
+                android:layout_height="wrap_content"
                 android:clipToPadding="false"
                 app:layoutManager="org.fossify.commons.views.MyLinearLayoutManager"
                 tools:itemCount="3"

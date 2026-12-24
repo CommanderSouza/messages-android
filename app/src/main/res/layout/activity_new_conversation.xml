@@ -31,9 +31,12 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/normal_icon_size"
             android:layout_marginStart="@dimen/activity_margin"
+            android:layout_marginTop="@dimen/small_margin"
             android:layout_marginEnd="@dimen/activity_margin"
+            android:layout_marginBottom="@dimen/medium_margin"
             android:layout_toStartOf="@+id/new_conversation_confirm"
-            android:background="@android:color/transparent"
+            android:background="@drawable/escale_field_background"
+            android:paddingHorizontal="@dimen/activity_margin"
             android:gravity="center_vertical"
             android:hint="@string/add_contact_or_number"
             android:inputType="textCapWords"
@@ -56,7 +59,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/divider_height"
             android:layout_below="@+id/new_conversation_address"
-            android:background="@color/divider_grey" />
+            android:background="@android:color/transparent" />
 
         <org.fossify.commons.views.MyTextView
             android:id="@+id/no_contacts_placeholder"

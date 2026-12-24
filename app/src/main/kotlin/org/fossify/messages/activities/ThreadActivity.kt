@@ -857,9 +857,10 @@ class ThreadActivity : SimpleActivity() {
         val textColor = getProperTextColor()
 
         binding.messageHolder.apply {
-            threadSendMessage.setTextColor(getProperPrimaryColor())
+            val onPrimary = getColor(org.fossify.commons.R.color.escale_on_primary)
+            threadSendMessage.setTextColor(onPrimary)
             threadSendMessage.compoundDrawables.forEach {
-                it?.applyColorFilter(getProperPrimaryColor())
+                it?.applyColorFilter(onPrimary)
             }
 
             confirmManageContacts.applyColorFilter(textColor)
@@ -2022,7 +2023,7 @@ class ThreadActivity : SimpleActivity() {
             R.drawable.ic_send_vector
         }
         ResourcesCompat.getDrawable(resources, drawableResId, theme)?.apply {
-            applyColorFilter(getProperPrimaryColor())
+            applyColorFilter(getColor(org.fossify.commons.R.color.escale_on_primary))
             binding.messageHolder.threadSendMessage.setCompoundDrawablesWithIntrinsicBounds(
                 null, this, null, null
             )
