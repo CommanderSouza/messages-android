@@ -14,14 +14,14 @@ Messages sends and receives the SMS and MMS of an Android phone. It is a fork of
 - **Scheduled messages**, sent at the time you pick, with their attachments.
 - **Notifications** with the sender's name and picture, a reply field and "Mark as Read". The conversation on the
   screen sends none.
-- **Archive, recycle bin, pinned conversations** and search.
+- **Archive, pinned conversations** and search.
 - **Blocked numbers and words**, and a PIN, pattern or fingerprint for the app.
 - **Export and import** of all messages.
 - **Private contacts** from Contacts, by name, if you allow it there.
 - **Colours and corners** from Escale when it is the launcher, else the phone's dynamic colours. Notifications have
   them too.
 - **In Escale**: a widget with the latest conversations, and conversations and messages in the search. What is
-  archived, blocked or in the recycle bin is never shared, and nothing is while the whole app has a lock.
+  archived or blocked is never shared, and nothing is while the whole app has a lock.
 
 What differs from Fossify Messages: the look above, Material Symbols icons, a new icon and name, and no colour
 settings, donation pages or rating prompts. The rest follows its releases.

@@ -19,7 +19,6 @@ import org.fossify.messages.models.Conversation
 import org.fossify.messages.models.Draft
 import org.fossify.messages.models.Message
 import org.fossify.messages.models.MessageAttachment
-import org.fossify.messages.models.RecycleBinMessage
 
 @Database(
     entities = [
@@ -27,10 +26,9 @@ import org.fossify.messages.models.RecycleBinMessage
         Attachment::class,
         MessageAttachment::class,
         Message::class,
-        RecycleBinMessage::class,
         Draft::class
     ],
-    version = 11
+    version = 12
 )
 @TypeConverters(Converters::class)
 abstract class MessagesDatabase : RoomDatabase() {
@@ -69,6 +67,7 @@ abstract class MessagesDatabase : RoomDatabase() {
                             .addMigrations(MIGRATION_8_9)
                             .addMigrations(MIGRATION_9_10)
                             .addMigrations(MIGRATION_10_11)
+                            .addMigrations(MIGRATION_11_12)
                             .build()
                     }
                 }
@@ -173,6 +172,16 @@ abstract class MessagesDatabase : RoomDatabase() {
                     "CREATE INDEX IF NOT EXISTS `index_messages_thread_id_date` " +
                         "ON `messages` (`thread_id`, `date`)"
                 )
+            }
+        }
+
+        /**
+         * The recycle bin is gone. It only listed the messages to hide, which stayed in this
+         * database and in Android's: without it they are back in their conversations.
+         */
+        private val MIGRATION_11_12 = object : Migration(11, 12) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("DROP TABLE IF EXISTS `recycle_bin_messages`")
             }
         }
     }

@@ -26,7 +26,7 @@ import org.fossify.messages.models.Conversation
  * What Escale can ask here: `recent`, with a `limit`, gives the newest conversations and how many are unread; `search`,
  * with the words in arg and a `limit`, finds conversations by name or number and messages by what they say.
  *
- * Only what this app's own list shows is shared: nothing archived, blocked or in the recycle bin. With the app locked
+ * Only what this app's own list shows is shared: nothing archived or blocked. With the app locked
  * by a PIN, a pattern or a fingerprint, nothing is.
  */
 class ShareWithEscale : EscaleProvider() {
@@ -76,7 +76,6 @@ class ShareWithEscale : EscaleProvider() {
 
     /** Text messages come from Android, which has them all; multimedia ones from this app, which has read them before. */
     private fun messages(context: Context, conversations: Map<Long, Conversation>, text: String, limit: Int): List<Found> {
-        val deleted = context.messagesDB.getAllRecycleBinMessages().mapTo(HashSet()) { it.id }
         val pattern = "%" + text.replace(Regex("[\\\\%_]")) { "\\" + it.value } + "%"
         val found = ArrayList<Found>()
         context.queryCursor(
@@ -84,13 +83,13 @@ class ShareWithEscale : EscaleProvider() {
             projection = arrayOf(Sms._ID, Sms.THREAD_ID, Sms.BODY, Sms.DATE),
             selection = "${Sms.BODY} LIKE ? ESCAPE '\\'",
             selectionArgs = arrayOf(pattern),
-            sortOrder = "${Sms.DATE} DESC LIMIT ${limit + deleted.size + SPARE}",
+            sortOrder = "${Sms.DATE} DESC LIMIT ${limit + SPARE}",
         ) { cursor ->
             val conversation = conversations[cursor.getLongValue(Sms.THREAD_ID)] ?: return@queryCursor
             val id = cursor.getLongValue(Sms._ID)
-            if (id !in deleted) found += Found(conversation, id, cursor.getStringValue(Sms.BODY).orEmpty(), (cursor.getLongValue(Sms.DATE) / 1000).toInt())
+            found += Found(conversation, id, cursor.getStringValue(Sms.BODY).orEmpty(), (cursor.getLongValue(Sms.DATE) / 1000).toInt())
         }
-        context.messagesDB.getMessagesWithText("%$text%").filter { it.isMMS && it.id !in deleted }.mapNotNullTo(found) { message ->
+        context.messagesDB.getMessagesWithText("%$text%").filter { it.isMMS }.mapNotNullTo(found) { message ->
             conversations[message.threadId]?.let { Found(it, message.id, message.body, message.date) }
         }
         return found.sortedByDescending { it.date }
@@ -104,7 +103,7 @@ class ShareWithEscale : EscaleProvider() {
 
         /** Has Escale ask again when this app's list changes; a message wakes the app, so none is missed. */
         fun follow(context: Context) = ensureBackgroundThread {
-            context.getMessagesDB().invalidationTracker.addObserver(object : InvalidationTracker.Observer("conversations", "messages", "recycle_bin_messages") {
+            context.getMessagesDB().invalidationTracker.addObserver(object : InvalidationTracker.Observer("conversations", "messages") {
                 override fun onInvalidated(tables: Set<String>) = changed(context)
             })
         }
