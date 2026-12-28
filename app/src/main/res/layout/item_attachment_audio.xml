@@ -4,22 +4,22 @@
     android:id="@+id/thread_attachment_wrapper"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/section_holder_stroke"
-    android:foreground="@drawable/ripple_all_corners"
+    android:background="@drawable/attachment_background"
     android:padding="8dp">
 
     <ImageButton
         android:id="@+id/play_button"
         android:layout_width="48dp"
         android:layout_height="48dp"
-        android:background="@drawable/escale_button_background"
+        android:background="@drawable/escale_tonal_button"
         android:contentDescription="@string/play"
-        android:padding="6dp"
+        android:padding="@dimen/normal_margin"
         android:scaleType="fitCenter"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/ic_play_vector" />
+        app:srcCompat="@drawable/ic_play_vector"
+        app:tint="@color/escale_on_secondary_container" />
 
     <SeekBar
         android:id="@+id/progress_bar"
@@ -39,6 +39,8 @@
         android:text="0:00"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        android:textColor="@color/escale_on_surface_variant"
+        android:textSize="@dimen/smaller_text_size" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

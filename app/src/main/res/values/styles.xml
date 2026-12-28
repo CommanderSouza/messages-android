@@ -7,12 +7,39 @@
         <item name="cornerSize">@dimen/escale_corner_large</item>
     </style>
 
-    <style name="OverflowMenuIconStyle">
-        <item name="srcCompat">@drawable/ic_three_dots_vector</item>
-        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
-        <item name="android:paddingStart">@dimen/activity_margin</item>
-        <item name="android:paddingTop">@dimen/normal_margin</item>
-        <item name="android:paddingEnd">@dimen/activity_margin</item>
-        <item name="android:paddingBottom">@dimen/normal_margin</item>
+    <!-- What a message can carry: a tonal button over its name -->
+    <style name="AttachmentChoice">
+        <item name="android:layout_width">@dimen/attachment_button_width</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/ripple_all_corners</item>
+        <item name="android:minHeight">@dimen/attachment_button_height</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">@dimen/medium_margin</item>
+    </style>
+
+    <style name="AttachmentChoiceIcon" parent="EscaleTonalIconButton">
+        <item name="android:layout_width">@dimen/fab_size</item>
+        <item name="android:layout_height">@dimen/normal_icon_size</item>
+        <item name="android:layout_gravity">center_horizontal</item>
+        <item name="android:contentDescription">@null</item>
+    </style>
+
+    <style name="AttachmentChoiceText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/small_margin</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:textColor">@color/escale_on_surface</item>
+        <item name="android:textSize">@dimen/smaller_text_size</item>
+    </style>
+
+    <!-- A small word at the end of the message field -->
+    <style name="MessageFieldLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/escale_on_surface_variant</item>
+        <item name="android:textSize">@dimen/smaller_text_size</item>
     </style>
 </resources>

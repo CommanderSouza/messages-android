@@ -7,10 +7,8 @@ import androidx.appcompat.app.AlertDialog
 import com.google.android.material.timepicker.MaterialTimePicker
 import com.google.android.material.timepicker.TimeFormat
 import org.fossify.commons.activities.BaseSimpleActivity
-import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.getAlertDialogBuilder
 import org.fossify.commons.extensions.getDatePickerDialogTheme
-import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.getTimeFormat
 import org.fossify.commons.extensions.setupDialogStuff
 import org.fossify.commons.extensions.toast
@@ -27,7 +25,6 @@ class ScheduleMessageDialog(
     private val callback: (dateTime: DateTime?) -> Unit
 ) {
     private val binding = ScheduleMessageDialogBinding.inflate(activity.layoutInflater)
-    private val textColor = activity.getProperTextColor()
 
     private var previewDialog: AlertDialog? = null
     private var previewShown = false
@@ -36,14 +33,6 @@ class ScheduleMessageDialog(
     private val calendar = Calendar.getInstance()
 
     init {
-        arrayOf(binding.subtitle, binding.editTime, binding.editDate).forEach {
-            it.setTextColor(textColor)
-        }
-
-        arrayOf(binding.dateImage, binding.timeImage).forEach {
-            it.applyColorFilter(textColor)
-        }
-
         binding.editDate.setOnClickListener { showDatePicker() }
         binding.editTime.setOnClickListener { showTimePicker() }
 

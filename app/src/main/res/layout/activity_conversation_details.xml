@@ -30,81 +30,101 @@
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <LinearLayout
-            android:id="@+id/conversation_details_holder"
+            android:id="@+id/conversation_details_content"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/notifications_heading"
-                style="@style/SettingsSectionLabelStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/notifications"
-                android:visibility="gone"
-                tools:visibility="visible" />
-
-            <RelativeLayout
-                android:id="@+id/custom_notifications_holder"
-                style="@style/SettingsHolderSwitchStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:visibility="gone"
-                tools:visibility="visible">
-
-                <org.fossify.commons.views.MyMaterialSwitch
-                    android:id="@+id/custom_notifications"
-                    style="@style/SettingsSwitchStyle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/enable_custom_notifications" />
-
-            </RelativeLayout>
-
-            <org.fossify.commons.views.MyTextView
-                android:id="@+id/custom_notifications_button"
-                style="@style/SettingsHolderTextViewOneLinerStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/customize_notifications"
-                android:visibility="gone"
-                tools:visibility="visible" />
-
-            <include
-                android:id="@+id/settings_conversation_notifications_divider"
-                layout="@layout/divider" />
-
-            <TextView
-                android:id="@+id/conversation_name_heading"
-                style="@style/SettingsSectionLabelStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/conversation_name" />
+            <ImageView
+                android:id="@+id/conversation_photo"
+                android:layout_width="@dimen/conversation_photo_size"
+                android:layout_height="@dimen/conversation_photo_size"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/medium_margin"
+                android:contentDescription="@null"
+                tools:src="@drawable/ic_person_vector" />
 
             <org.fossify.commons.views.MyTextView
                 android:id="@+id/conversation_name"
-                style="@style/SettingsHolderTextViewOneLinerStyle"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackground"
-                android:clickable="true"
-                android:drawableEnd="@drawable/ic_edit_vector"
-                android:drawablePadding="@dimen/bigger_margin"
-                android:ellipsize="end"
-                android:focusable="true"
-                android:maxLines="1"
-                android:textSize="@dimen/bigger_text_size"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginHorizontal="@dimen/normal_margin"
+                android:layout_marginTop="@dimen/medium_margin"
+                android:gravity="center"
+                android:paddingHorizontal="@dimen/activity_margin"
+                android:paddingVertical="@dimen/medium_margin"
+                android:textColor="@color/escale_on_surface"
+                android:textSize="24sp"
                 tools:text="Conversation name" />
 
-            <include
-                android:id="@+id/settings_conversation_name_divider"
-                layout="@layout/divider" />
+            <LinearLayout
+                android:id="@+id/conversation_settings"
+                style="@style/EscaleGroup"
+                android:layout_marginTop="@dimen/medium_margin"
+                android:layout_marginBottom="0dp">
+
+                <LinearLayout
+                    android:id="@+id/rename_conversation"
+                    style="@style/EscaleRow">
+
+                    <ImageView
+                        style="@style/EscaleRowIcon"
+                        android:src="@drawable/ic_edit_vector" />
+
+                    <org.fossify.commons.views.MyTextView
+                        style="@style/EscaleRowTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:paddingVertical="@dimen/normal_margin"
+                        android:text="@string/rename_conversation" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/custom_notifications_holder"
+                    style="@style/EscaleRow">
+
+                    <ImageView
+                        style="@style/EscaleRowIcon"
+                        android:src="@drawable/ic_bell_vector" />
+
+                    <org.fossify.commons.views.MyMaterialSwitch
+                        android:id="@+id/custom_notifications"
+                        style="@style/SettingsSwitchStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="sans-serif"
+                        android:letterSpacing="0"
+                        android:text="@string/enable_custom_notifications" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/custom_notifications_button"
+                    style="@style/EscaleRow"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <ImageView
+                        style="@style/EscaleRowIcon"
+                        android:src="@drawable/sym_edit_notifications" />
+
+                    <org.fossify.commons.views.MyTextView
+                        style="@style/EscaleRowTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:paddingVertical="@dimen/normal_margin"
+                        android:text="@string/customize_notifications" />
+
+                </LinearLayout>
+            </LinearLayout>
 
             <TextView
-                android:id="@+id/members_heading"
-                style="@style/SettingsSectionLabelStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                style="@style/EscaleSectionTitle"
                 android:text="@string/members" />
 
             <org.fossify.commons.views.MyRecyclerView
@@ -112,11 +132,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                android:paddingBottom="@dimen/big_margin"
+                app:escaleCards="true"
                 app:layoutManager="org.fossify.commons.views.MyLinearLayoutManager"
                 tools:itemCount="3"
                 tools:listitem="@layout/item_contact_with_number" />
-
         </LinearLayout>
-
     </androidx.core.widget.NestedScrollView>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -8,19 +8,19 @@ import android.media.AudioManager
 import android.media.RingtoneManager
 import android.os.Bundle
 import android.provider.Settings
-import androidx.core.content.res.ResourcesCompat
-import org.fossify.commons.extensions.applyColorFilter
+import androidx.core.graphics.drawable.toDrawable
+import org.fossify.commons.escale.EscaleCards
 import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beVisible
 import org.fossify.commons.extensions.beVisibleIf
-import org.fossify.commons.extensions.getProperPrimaryColor
-import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.notificationManager
 import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
+import org.fossify.commons.helpers.SimpleContactsHelper
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.models.SimpleContact
+import org.fossify.messages.R
 import org.fossify.messages.adapters.ContactsAdapter
 import org.fossify.messages.databinding.ActivityConversationDetailsBinding
 import org.fossify.messages.dialogs.RenameConversationDialog
@@ -28,6 +28,7 @@ import org.fossify.messages.extensions.config
 import org.fossify.messages.extensions.conversationsDB
 import org.fossify.messages.extensions.getContactFromAddress
 import org.fossify.messages.extensions.getThreadParticipants
+import org.fossify.messages.extensions.getThreadTitle
 import org.fossify.messages.extensions.messagesDB
 import org.fossify.messages.extensions.renameConversation
 import org.fossify.messages.extensions.startContactDetailsIntent
@@ -62,7 +63,7 @@ class ConversationDetailsActivity : SimpleActivity() {
                 getThreadParticipants(threadId, null)
             }
             runOnUiThread {
-                setupTextViews()
+                setupTitle()
                 setupParticipants()
                 setupCustomNotifications()
             }
@@ -72,24 +73,14 @@ class ConversationDetailsActivity : SimpleActivity() {
     override fun onResume() {
         super.onResume()
         setupTopAppBar(binding.conversationDetailsAppbar, NavigationIcon.Arrow)
-        updateTextColors(binding.conversationDetailsHolder)
-
-        val primaryColor = getProperPrimaryColor()
-        arrayOf(
-            binding.notificationsHeading,
-            binding.conversationNameHeading,
-            binding.membersHeading
-        ).forEach {
-            it.setTextColor(primaryColor)
-        }
+        updateTextColors(binding.conversationDetailsContent)
     }
 
     private fun setupCustomNotifications() {
         binding.apply {
-            notificationsHeading.beVisible()
-            customNotificationsHolder.beVisible()
             customNotifications.isChecked = config.customNotifications.contains(threadId.toString())
             customNotificationsButton.beVisibleIf(customNotifications.isChecked)
+            EscaleCards.group(conversationSettings)
 
             customNotificationsHolder.setOnClickListener {
                 customNotifications.toggle()
@@ -102,6 +93,7 @@ class ConversationDetailsActivity : SimpleActivity() {
                     config.removeCustomNotificationsByThreadId(threadId)
                     removeNotificationChannel()
                 }
+                EscaleCards.group(conversationSettings)
             }
 
             customNotificationsButton.setOnClickListener {
@@ -138,27 +130,24 @@ class ConversationDetailsActivity : SimpleActivity() {
         notificationManager.deleteNotificationChannel(threadId.toString())
     }
 
-    private fun setupTextViews() {
-        binding.conversationName.apply {
-            ResourcesCompat.getDrawable(
-                resources,
-                org.fossify.commons.R.drawable.ic_edit_vector,
-                theme
-            )?.apply {
-                applyColorFilter(getProperTextColor())
-                setCompoundDrawablesWithIntrinsicBounds(null, null, this, null)
-            }
+    private fun setupTitle() {
+        val title = conversation?.title ?: participants.getThreadTitle()
+        val contacts = SimpleContactsHelper(this)
+        val size = resources.getDimensionPixelSize(R.dimen.conversation_photo_size)
+        val placeholder = if (participants.size > 1) {
+            contacts.getColoredGroupIcon(title)
+        } else {
+            contacts.getContactLetterIcon(title, size).toDrawable(resources)
+        }
 
-            text = conversation?.title
-            setOnClickListener {
-                RenameConversationDialog(
-                    this@ConversationDetailsActivity,
-                    conversation!!
-                ) { title ->
-                    text = title
-                    ensureBackgroundThread {
-                        conversation = renameConversation(conversation!!, newTitle = title)
-                    }
+        contacts.loadContactImage(conversation?.photoUri.orEmpty(), binding.conversationPhoto, title, placeholder)
+        binding.conversationName.text = title
+        binding.renameConversation.beVisibleIf(conversation != null)
+        binding.renameConversation.setOnClickListener {
+            RenameConversationDialog(this, conversation!!) { newTitle ->
+                binding.conversationName.text = newTitle
+                ensureBackgroundThread {
+                    conversation = renameConversation(conversation!!, newTitle = newTitle)
                 }
             }
         }

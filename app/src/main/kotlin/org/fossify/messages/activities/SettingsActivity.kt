@@ -13,7 +13,6 @@ import org.fossify.commons.extensions.beVisible
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getBlockedNumbers
 import org.fossify.commons.extensions.getFontSizeText
-import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
@@ -117,17 +116,6 @@ class SettingsActivity : SimpleActivity() {
             blockedNumbersAtPause != -1 && blockedNumbersAtPause != getBlockedNumbers().hashCode()
         ) {
             refreshConversations()
-        }
-
-        arrayOf(
-            binding.settingsGeneralSettingsLabel,
-            binding.settingsOutgoingMessagesLabel,
-            binding.settingsNotificationsLabel,
-            binding.settingsArchivedMessagesLabel,
-            binding.settingsSecurityLabel,
-            binding.settingsMigratingLabel
-        ).forEach {
-            it.setTextColor(getProperPrimaryColor())
         }
     }
 

@@ -29,6 +29,9 @@
         android:overScrollMode="ifContentScrolls"
         android:scrollbars="none"
         app:layoutManager="org.fossify.commons.views.MyLinearLayoutManager"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        android:paddingTop="@dimen/small_margin"
+        android:paddingBottom="@dimen/normal_margin"
+        app:escaleCards="true" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -28,7 +28,6 @@ import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.hideKeyboard
 import org.fossify.commons.extensions.openNotificationSettings
 import org.fossify.commons.extensions.toast
-import org.fossify.commons.extensions.underlineText
 import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.LICENSE_EVENT_BUS
@@ -115,8 +114,6 @@ class MainActivity : SimpleActivity() {
         binding.searchHolder.setBackgroundColor(getProperBackgroundColor())
 
         val properPrimaryColor = getProperPrimaryColor()
-        binding.noConversationsPlaceholder2.setTextColor(properPrimaryColor)
-        binding.noConversationsPlaceholder2.underlineText()
         binding.conversationsFastscroller.updateColors(properPrimaryColor)
         binding.conversationsProgressBar.setIndicatorColor(properPrimaryColor)
         binding.conversationsProgressBar.trackColor = properPrimaryColor.adjustAlpha(LOWER_ALPHA)
@@ -502,7 +499,7 @@ class MainActivity : SimpleActivity() {
         }
 
         lastSearchedText = text
-        binding.searchPlaceholder2.beGoneIf(text.length >= 2)
+        binding.searchHint.beGoneIf(text.length >= 2)
         if (text.length >= 2) {
             ensureBackgroundThread {
                 val searchQuery = "%$text%"

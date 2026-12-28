@@ -9,9 +9,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingLeft="@dimen/activity_margin"
+        android:paddingLeft="@dimen/big_margin"
         android:paddingTop="@dimen/activity_margin"
-        android:paddingRight="@dimen/activity_margin">
+        android:paddingRight="@dimen/big_margin">
 
         <org.fossify.commons.views.MyTextView
             android:id="@+id/export_blocked_keywords_folder_label"

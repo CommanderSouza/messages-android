@@ -5,9 +5,7 @@ import android.app.Activity
 import android.net.Uri
 import android.view.MotionEvent
 import android.view.View
-import android.widget.ImageView
 import android.widget.SeekBar
-import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beVisible
 import org.fossify.commons.extensions.formatSize
@@ -30,11 +28,6 @@ import org.fossify.messages.extensions.isCalendarMimeType
 import org.fossify.messages.extensions.isPdfMimeType
 import org.fossify.messages.extensions.isZipMimeType
 
-fun ImageView.colorRemoveButton() {
-    background.applyColorFilter(context.getColor(org.fossify.commons.R.color.escale_secondary_container))
-    applyColorFilter(context.getColor(org.fossify.commons.R.color.escale_on_secondary_container))
-}
-
 fun ItemAttachmentDocumentPreviewBinding.setupDocumentPreview(
     uri: Uri,
     title: String,
@@ -46,7 +39,6 @@ fun ItemAttachmentDocumentPreviewBinding.setupDocumentPreview(
     documentAttachmentHolder.setupDocumentPreview(uri, title, mimeType, onClick, onLongClick)
     removeAttachmentButtonHolder.removeAttachmentButton.apply {
         beVisible()
-        colorRemoveButton()
         if (onRemoveButtonClicked != null) {
             setOnClickListener {
                 onRemoveButtonClicked.invoke()
@@ -85,12 +77,8 @@ fun ItemAttachmentDocumentBinding.setupDocumentPreview(
     val primaryColor = context.getProperPrimaryColor()
 
     filename.setTextColor(textColor)
-    fileSize.setTextColor(textColor)
 
     icon.setImageResource(getIconResourceForMimeType(mimeType))
-    icon.background.setTint(primaryColor)
-    icon.applyColorFilter(context.getColor(org.fossify.commons.R.color.escale_on_primary))
-    root.background.applyColorFilter(context.getColor(org.fossify.commons.R.color.escale_outline_variant))
 
     root.setOnClickListener {
         onClick?.invoke()
@@ -110,7 +98,6 @@ fun ItemAttachmentAudioPreviewBinding.setupAudioPreview(
     audioAttachmentHolder.setupAudio(uri, onOpenWith)
     removeAttachmentButtonHolder.removeAttachmentButton.apply {
         beVisible()
-        colorRemoveButton()
         if (onRemoveButtonClicked != null) {
             setOnClickListener {
                 onRemoveButtonClicked.invoke()
@@ -137,18 +124,14 @@ fun ItemAttachmentAudioBinding.setupAudio(
     val playIcon = org.fossify.commons.R.drawable.ic_play_vector
     val pauseIcon = org.fossify.commons.R.drawable.ic_pause_vector
 
-    duration.setTextColor(context.getProperTextColor())
     duration.text = formatMs(0)
     playButton.apply {
         setImageResource(playIcon)
-        background.setTint(primaryColor)
-        applyColorFilter(context.getColor(org.fossify.commons.R.color.escale_on_primary))
         contentDescription = context.getString(R.string.play)
     }
     progressBar.progress = 0
     progressBar.progressTintList = primaryColor.getColorStateList()
     progressBar.thumbTintList = primaryColor.getColorStateList()
-    root.background.applyColorFilter(context.getColor(org.fossify.commons.R.color.escale_outline_variant))
 
     val audioListener = object : AudioPlayerManager.AudioPlayerListener, View.OnAttachStateChangeListener {
         override fun onPlaybackStateChanged(isPlaying: Boolean) {
@@ -258,7 +241,6 @@ fun ItemAttachmentVcardPreviewBinding.setupVCardPreview(
         vcardProgress.beGone()
         removeAttachmentButtonHolder.removeAttachmentButton.apply {
             beVisible()
-            colorRemoveButton()
             if (onRemoveButtonClicked != null) {
                 setOnClickListener {
                     onRemoveButtonClicked.invoke()
@@ -280,9 +262,7 @@ fun ItemAttachmentVcardBinding.setupVCardPreview(
     val textColor = activity.getProperTextColor()
     val primaryColor = activity.getProperPrimaryColor()
 
-    root.background.applyColorFilter(context.getColor(org.fossify.commons.R.color.escale_outline_variant))
     vcardTitle.setTextColor(textColor)
-    vcardSubtitle.setTextColor(textColor)
 
     arrayOf<View>(vcardPhoto, vcardTitle, vcardSubtitle, viewContactDetails).forEach {
         it.beGone()
@@ -322,7 +302,6 @@ fun ItemAttachmentVcardBinding.setupVCardPreview(
             if (attachment) {
                 onVCardLoaded?.invoke()
             } else {
-                viewContactDetails.setTextColor(primaryColor)
                 viewContactDetails.beVisible()
             }
 

@@ -39,7 +39,10 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:listitem="@layout/item_manage_blocked_keyword" />
+            tools:listitem="@layout/item_manage_blocked_keyword"
+            android:paddingTop="@dimen/small_margin"
+            android:paddingBottom="@dimen/normal_margin"
+            app:escaleCards="true" />
 
         <org.fossify.commons.views.MyTextView
             android:id="@+id/manage_blocked_keywords_placeholder"

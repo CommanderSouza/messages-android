@@ -105,6 +105,7 @@ class ThreadAdapter(
 
     companion object {
         private const val MAX_MEDIA_HEIGHT_RATIO = 3
+        private const val SMALL_SCALE = 0.75f
         private const val SIM_BITS = 21
         private const val SIM_MASK = (1L shl SIM_BITS) - 1
     }
@@ -112,6 +113,7 @@ class ThreadAdapter(
     init {
         setupDragListener(true)
         setHasStableIds(true)
+        recyclerView.addItemDecoration(BubbleGroups(recyclerView, this))
         (recyclerView.itemAnimator as? SimpleItemAnimator)?.supportsChangeAnimations = false
     }
 
@@ -398,7 +400,6 @@ class ThreadAdapter(
             }
 
             threadMessageBody.apply {
-                background = AppCompatResources.getDrawable(activity, R.drawable.item_received_background)
                 setTextColor(textColor)
                 setLinkTextColor(activity.getProperPrimaryColor())
             }
@@ -439,7 +440,6 @@ class ThreadAdapter(
                     addRule(RelativeLayout.ALIGN_PARENT_END)
                 }
 
-                background = AppCompatResources.getDrawable(activity, R.drawable.item_sent_background)
                 setTextColor(contrastColor)
                 setLinkTextColor(contrastColor)
 
@@ -577,9 +577,8 @@ class ThreadAdapter(
                     hideTimeOnOtherDays = false,
                     showCurrentYear = false
                 )
-                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize)
+                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * SMALL_SCALE)
             }
-            threadDateTime.setTextColor(textColor)
 
             threadSimIcon.beVisibleIf(hasMultipleSIMCards)
             threadSimNumber.beVisibleIf(hasMultipleSIMCards)
@@ -593,20 +592,16 @@ class ThreadAdapter(
     private fun setupThreadSuccess(view: View, isDelivered: Boolean) {
         ItemThreadSuccessBinding.bind(view).apply {
             threadSuccess.setImageResource(if (isDelivered) R.drawable.ic_check_double_vector else org.fossify.commons.R.drawable.ic_check_vector)
-            threadSuccess.applyColorFilter(textColor)
         }
     }
 
     private fun setupThreadError(view: View) {
         val binding = ItemThreadErrorBinding.bind(view)
-        binding.threadError.setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize - 4)
+        binding.threadError.setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * SMALL_SCALE)
     }
 
     private fun setupThreadSending(view: View) {
-        ItemThreadSendingBinding.bind(view).threadSending.apply {
-            setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize)
-            setTextColor(textColor)
-        }
+        ItemThreadSendingBinding.bind(view).threadSending.setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * SMALL_SCALE)
     }
 
     override fun onViewRecycled(holder: ViewHolder) {

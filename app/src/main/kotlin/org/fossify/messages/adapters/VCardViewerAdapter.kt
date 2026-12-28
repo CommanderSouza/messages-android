@@ -6,10 +6,16 @@ import androidx.core.graphics.drawable.toDrawable
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
-import com.bumptech.glide.load.resource.bitmap.RoundedCorners
+import com.bumptech.glide.load.resource.bitmap.CircleCrop
 import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions
 import com.bumptech.glide.request.RequestOptions
+import ezvcard.property.Email
+import ezvcard.property.Note
+import ezvcard.property.Organization
+import ezvcard.property.Telephone
+import ezvcard.property.VCardProperty
 import org.fossify.commons.extensions.*
+import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.helpers.SimpleContactsHelper
 import org.fossify.messages.R
 import org.fossify.messages.activities.SimpleActivity
@@ -26,7 +32,6 @@ class VCardViewerAdapter(
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     private var fontSize = activity.getTextSize()
-    private var textColor = activity.getProperTextColor()
     private val layoutInflater = activity.layoutInflater
 
     override fun getItemCount() = items.size
@@ -67,8 +72,7 @@ class VCardViewerAdapter(
             binding.apply {
                 itemContactName.apply {
                     text = name
-                    setTextColor(textColor)
-                    setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * 1.1f)
+                    setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize)
                 }
                 itemContactImage.apply {
                     val photo = item.vCard.photos.firstOrNull()
@@ -78,12 +82,10 @@ class VCardViewerAdapter(
                         null
                     }
 
-                    val roundingRadius = resources.getDimensionPixelSize(org.fossify.commons.R.dimen.escale_corner_large).coerceAtLeast(1)
-                    val transformation = RoundedCorners(roundingRadius)
                     val options = RequestOptions()
                         .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
                         .placeholder(placeholder)
-                        .transform(transformation)
+                        .transform(CircleCrop())
                     Glide.with(this)
                         .load(photo?.data ?: photo?.url)
                         .apply(options)
@@ -97,7 +99,6 @@ class VCardViewerAdapter(
                         R.drawable.ic_expand_down
                     }
                     setImageResource(expandCollapseDrawable)
-                    applyColorFilter(textColor)
                 }
 
                 if (items.size > 1) {
@@ -147,17 +148,26 @@ class VCardViewerAdapter(
             binding.apply {
                 itemVcardPropertyTitle.apply {
                     text = item.value
-                    setTextColor(textColor)
-                    setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * 1.1f)
+                    setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize)
                 }
                 itemVcardPropertySubtitle.apply {
                     text = item.type
-                    setTextColor(textColor)
+                    beVisibleIf(item.type.isNotEmpty())
+                    setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * 0.875f)
                 }
+                itemVcardPropertyIcon.setImageResource(iconOf(item.property))
                 root.setOnClickListener {
                     itemClick(item)
                 }
             }
         }
+    }
+
+    private fun iconOf(property: VCardProperty) = when (property) {
+        is Telephone -> org.fossify.commons.R.drawable.ic_phone_vector
+        is Email -> org.fossify.commons.R.drawable.ic_mail_vector
+        is Organization -> org.fossify.commons.R.drawable.ic_business_vector
+        is Note -> org.fossify.commons.R.drawable.ic_article_outline_vector
+        else -> R.drawable.ic_calendar_month_vector
     }
 }

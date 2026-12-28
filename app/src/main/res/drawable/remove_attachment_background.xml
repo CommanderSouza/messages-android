@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- 24 dp in the middle of a 48 dp button -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:inset="@dimen/normal_margin">
+    <ripple android:color="@color/you_ripple_color">
+        <item>
+            <shape android:shape="rectangle">
+                <corners android:radius="@dimen/escale_corner_small" />
+                <solid android:color="@color/escale_secondary_container" />
+            </shape>
+        </item>
+    </ripple>
+</inset>

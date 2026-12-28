@@ -6,8 +6,6 @@ import org.fossify.commons.activities.BaseSimpleActivity
 import org.fossify.commons.adapters.MyRecyclerViewAdapter
 import org.fossify.commons.extensions.copyToClipboard
 import org.fossify.commons.extensions.getPopupMenuTheme
-import org.fossify.commons.extensions.getProperTextColor
-import org.fossify.commons.extensions.setupViewBackground
 import org.fossify.commons.interfaces.RefreshRecyclerViewListener
 import org.fossify.commons.views.MyRecyclerView
 import org.fossify.messages.R
@@ -72,20 +70,15 @@ class ManageBlockedKeywordsAdapter(
 
     private fun setupView(view: View, blockedKeyword: String) {
         ItemManageBlockedKeywordBinding.bind(view).apply {
-            root.setupViewBackground(activity)
             manageBlockedKeywordHolder.isSelected = selectedKeys.contains(blockedKeyword.hashCode())
             manageBlockedKeywordTitle.apply {
                 text = blockedKeyword
                 setTextColor(textColor)
             }
 
-            overflowMenuIcon.drawable.apply {
-                mutate()
-                setTint(activity.getProperTextColor())
-            }
 
             overflowMenuIcon.setOnClickListener {
-                showPopupMenu(overflowMenuAnchor, blockedKeyword)
+                showPopupMenu(overflowMenuIcon, blockedKeyword)
             }
         }
     }
@@ -97,6 +90,7 @@ class ManageBlockedKeywordsAdapter(
 
         PopupMenu(contextTheme, view, Gravity.END).apply {
             inflate(getActionMenuId())
+            setForceShowIcon(true)
             setOnMenuItemClickListener { item ->
                 val blockedKeywordId = blockedKeyword.hashCode()
                 when (item.itemId) {

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Behind the bubble of a message, over the width of the screen: shows the press and the selection -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/you_ripple_color">
+    <item android:id="@android:id/mask">
+        <inset
+            android:insetLeft="@dimen/small_margin"
+            android:insetRight="@dimen/small_margin">
+            <shape android:shape="rectangle">
+                <corners android:radius="@dimen/escale_corner_medium" />
+                <solid android:color="@android:color/white" />
+            </shape>
+        </inset>
+    </item>
+    <item>
+        <selector>
+            <item android:state_selected="true">
+                <inset
+                    android:insetLeft="@dimen/small_margin"
+                    android:insetRight="@dimen/small_margin">
+                    <shape android:shape="rectangle">
+                        <corners android:radius="@dimen/escale_corner_medium" />
+                        <solid android:color="@color/escale_secondary_container" />
+                    </shape>
+                </inset>
+            </item>
+        </selector>
+    </item>
+</ripple>

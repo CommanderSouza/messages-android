@@ -9,8 +9,8 @@
         android:id="@+id/add_blocked_keyword_hint"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/activity_margin"
-        android:layout_marginEnd="@dimen/activity_margin"
+        android:layout_marginStart="@dimen/big_margin"
+        android:layout_marginEnd="@dimen/big_margin"
         android:hint="@string/keyword">
 
         <com.google.android.material.textfield.TextInputEditText

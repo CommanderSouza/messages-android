@@ -7,7 +7,6 @@ import android.view.WindowManager
 import android.widget.Toast
 import com.google.gson.Gson
 import com.reddit.indicatorfastscroll.FastScrollItemIndicator
-import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.areSystemAnimationsEnabled
 import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beVisible
@@ -15,14 +14,12 @@ import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getColorStateList
 import org.fossify.commons.extensions.getMyContactsCursor
 import org.fossify.commons.extensions.getProperPrimaryColor
-import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.hasPermission
 import org.fossify.commons.extensions.hideKeyboard
 import org.fossify.commons.extensions.maybeShowNumberPickerDialog
 import org.fossify.commons.extensions.normalizeString
 import org.fossify.commons.extensions.onTextChangeListener
 import org.fossify.commons.extensions.toast
-import org.fossify.commons.extensions.underlineText
 import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.value
 import org.fossify.commons.extensions.viewBinding
@@ -79,9 +76,6 @@ class NewConversationActivity : SimpleActivity() {
     override fun onResume() {
         super.onResume()
         setupTopAppBar(binding.newConversationAppbar, NavigationIcon.Arrow)
-        binding.noContactsPlaceholder2.setTextColor(getProperPrimaryColor())
-        binding.noContactsPlaceholder2.underlineText()
-        binding.suggestionsLabel.setTextColor(getProperPrimaryColor())
     }
 
     private fun initContacts() {
@@ -107,7 +101,6 @@ class NewConversationActivity : SimpleActivity() {
             binding.newConversationConfirm.beVisibleIf(searchString.length > 2)
         }
 
-        binding.newConversationConfirm.applyColorFilter(getProperTextColor())
         binding.newConversationConfirm.setOnClickListener {
             val number = binding.newConversationAddress.value
             if (isShortCodeWithLetters(number)) {
@@ -127,7 +120,7 @@ class NewConversationActivity : SimpleActivity() {
         }
 
         val properPrimaryColor = getProperPrimaryColor()
-        binding.contactsLetterFastscroller.textColor = getProperTextColor().getColorStateList()
+        binding.contactsLetterFastscroller.textColor = getColor(org.fossify.commons.R.color.escale_on_surface_variant).getColorStateList()
         binding.contactsLetterFastscroller.pressedTextColor = properPrimaryColor
         binding.contactsLetterFastscrollerThumb.setupWithFastScroller(binding.contactsLetterFastscroller)
         binding.contactsLetterFastscrollerThumb.textColor = getColor(org.fossify.commons.R.color.escale_on_primary)
@@ -224,9 +217,8 @@ class NewConversationActivity : SimpleActivity() {
                     binding.suggestionsScrollview.beVisible()
                     suggestions.forEach {
                         val contact = it
-                        ItemSuggestedContactBinding.inflate(layoutInflater).apply {
+                        ItemSuggestedContactBinding.inflate(layoutInflater, binding.suggestionsHolder, false).apply {
                             suggestedContactName.text = contact.name
-                            suggestedContactName.setTextColor(getProperTextColor())
 
                             if (!isDestroyed) {
                                 SimpleContactsHelper(this@NewConversationActivity).loadContactImage(

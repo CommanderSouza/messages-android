@@ -19,11 +19,9 @@ import com.bumptech.glide.request.RequestListener
 import com.bumptech.glide.request.RequestOptions
 import com.bumptech.glide.request.target.Target
 import org.fossify.commons.activities.BaseSimpleActivity
-import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beVisible
 import org.fossify.commons.extensions.beVisibleIf
-import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.onGlobalLayout
 import org.fossify.commons.extensions.toast
 import org.fossify.messages.R
@@ -45,7 +43,6 @@ import org.fossify.messages.helpers.AudioPlayerManager
 import org.fossify.messages.helpers.EXTRA_VCARD_URI
 import org.fossify.messages.helpers.FILE_SIZE_NONE
 import org.fossify.messages.helpers.ImageCompressor
-import org.fossify.messages.helpers.colorRemoveButton
 import org.fossify.messages.helpers.setupAudioPreview
 import org.fossify.messages.helpers.setupDocumentPreview
 import org.fossify.messages.helpers.setupVCardPreview
@@ -60,7 +57,6 @@ class AttachmentsAdapter(
 
     private val config = activity.config
     private val resources = activity.resources
-    private val primaryColor = activity.getProperPrimaryColor()
     private val imageCompressor by lazy { ImageCompressor(activity) }
 
     val attachments = mutableListOf<AttachmentSelection>()
@@ -161,14 +157,12 @@ class AttachmentsAdapter(
 
     private fun setupMediaPreview(binding: ItemAttachmentMediaPreviewBinding, attachment: AttachmentSelection) {
         binding.apply {
-            mediaAttachmentHolder.background.applyColorFilter(activity.getColor(org.fossify.commons.R.color.escale_outline_variant))
             mediaAttachmentHolder.setOnClickListener {
                 activity.launchViewIntent(attachment.uri, attachment.mimetype, attachment.filename)
             }
 
             removeAttachmentButtonHolder.removeAttachmentButton.apply {
                 beVisible()
-                colorRemoveButton()
                 setOnClickListener {
                     removeAttachment(attachment)
                 }

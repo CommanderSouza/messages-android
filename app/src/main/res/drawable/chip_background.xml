@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- A chip of 36 dp in 48 dp to touch -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetTop="@dimen/smaller_margin"
+    android:insetBottom="@dimen/smaller_margin">
+    <shape android:shape="rectangle">
+        <corners android:radius="@dimen/escale_corner_small" />
+        <solid android:color="@color/escale_secondary_container" />
+    </shape>
+</inset>

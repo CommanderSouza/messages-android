@@ -28,12 +28,11 @@ class AutoCompleteTextViewAdapter(val activity: SimpleActivity, val contacts: Ar
             itemContactFrame.apply {
                 isClickable = false
                 isFocusable = false
+                background = null
             }
 
             val textColor = activity.getProperTextColor()
-            itemContactFrame.setBackgroundColor(activity.getColor(org.fossify.commons.R.color.escale_surface_container_high))
             itemContactName.setTextColor(textColor)
-            itemContactNumber.setTextColor(textColor)
 
             if (contact != null) {
                 itemContactName.text = contact.name

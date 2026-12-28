@@ -79,7 +79,10 @@
                         android:layoutAnimation="@anim/layout_animation"
                         android:overScrollMode="ifContentScrolls"
                         android:scrollbars="none"
-                        app:layoutManager="org.fossify.commons.views.MyLinearLayoutManager" />
+                        app:layoutManager="org.fossify.commons.views.MyLinearLayoutManager"
+                        android:paddingTop="@dimen/small_margin"
+                        android:paddingBottom="@dimen/normal_margin"
+                        app:escaleCards="true" />
 
                 </com.qtalk.recyclerviewfastscroller.RecyclerViewFastScroller>
             </RelativeLayout>

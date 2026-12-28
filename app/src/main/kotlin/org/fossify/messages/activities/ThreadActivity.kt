@@ -25,20 +25,14 @@ import android.text.format.DateUtils.FORMAT_NO_YEAR
 import android.text.format.DateUtils.FORMAT_SHOW_DATE
 import android.text.format.DateUtils.FORMAT_SHOW_TIME
 import android.util.TypedValue
-import android.view.Gravity
 import android.view.KeyEvent
 import android.view.MenuItem
-import android.view.View
 import android.view.WindowManager
 import android.view.animation.OvershootInterpolator
 import android.view.inputmethod.EditorInfo
-import android.widget.LinearLayout
 import android.widget.LinearLayout.LayoutParams
-import android.widget.RelativeLayout
 import android.widget.Toast
 import androidx.annotation.StringRes
-import androidx.constraintlayout.widget.ConstraintLayout
-import androidx.core.content.res.ResourcesCompat
 import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -60,14 +54,11 @@ import org.fossify.commons.extensions.beVisible
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.copyToClipboard
 import org.fossify.commons.extensions.formatDate
-import org.fossify.commons.extensions.getBottomNavigationBackgroundColor
 import org.fossify.commons.extensions.getFilenameFromPath
 import org.fossify.commons.extensions.getFilenameFromUri
 import org.fossify.commons.extensions.getMyContactsCursor
 import org.fossify.commons.extensions.getMyFileUri
-import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperPrimaryColor
-import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.getTextSize
 import org.fossify.commons.extensions.hideKeyboard
 import org.fossify.commons.extensions.insetsController
@@ -78,7 +69,6 @@ import org.fossify.commons.extensions.normalizeString
 import org.fossify.commons.extensions.notificationManager
 import org.fossify.commons.extensions.onTextChangeListener
 import org.fossify.commons.extensions.openRequestExactAlarmSettings
-import org.fossify.commons.extensions.realScreenSize
 import org.fossify.commons.extensions.showErrorToast
 import org.fossify.commons.extensions.showKeyboard
 import org.fossify.commons.extensions.toast
@@ -240,7 +230,7 @@ class ThreadActivity : SimpleActivity() {
             )
         )
         setupMessagingEdgeToEdge()
-        setupMaterialScrollListener(null, binding.threadAppbar)
+        setupMaterialScrollListener(binding.threadMessagesList, binding.threadAppbar)
 
         val extras = intent.extras
         if (extras == null) {
@@ -265,11 +255,7 @@ class ThreadActivity : SimpleActivity() {
 
     override fun onResume() {
         super.onResume()
-        setupTopAppBar(
-            topAppBar = binding.threadAppbar,
-            navigationIcon = NavigationIcon.Arrow,
-            topBarColor = getProperBackgroundColor()
-        )
+        setupTopAppBar(binding.threadAppbar, NavigationIcon.Arrow)
 
         isActivityVisible = true
         visibleThreadId = threadId
@@ -295,10 +281,6 @@ class ThreadActivity : SimpleActivity() {
 
             markThreadMessagesRead(threadId)
         }
-
-        val bottomBarColor = getBottomNavigationBackgroundColor()
-        binding.messageHolder.root.setBackgroundColor(bottomBarColor)
-        binding.shortCodeHolder.root.setBackgroundColor(bottomBarColor)
     }
 
     override fun onPause() {
@@ -809,23 +791,12 @@ class ThreadActivity : SimpleActivity() {
 
     private fun setupButtons() = binding.apply {
         updateTextColors(threadHolder)
-        val textColor = getProperTextColor()
 
         binding.messageHolder.apply {
-            val onPrimary = getColor(org.fossify.commons.R.color.escale_on_primary)
-            threadSendMessage.setTextColor(onPrimary)
-            threadSendMessage.compoundDrawables.forEach {
-                it?.applyColorFilter(onPrimary)
-            }
-
-            confirmManageContacts.applyColorFilter(textColor)
-            threadAddAttachment.applyColorFilter(textColor)
-
             val properPrimaryColor = getProperPrimaryColor()
             threadMessagesFastscroller.updateColors(properPrimaryColor)
 
             threadCharacterCounter.beVisibleIf(config.showCharacterCounter)
-            threadCharacterCounter.setTextSize(TypedValue.COMPLEX_UNIT_PX, getTextSize())
 
             threadTypeMessage.setTextSize(TypedValue.COMPLEX_UNIT_PX, getTextSize())
             threadSendMessage.setOnClickListener {
@@ -923,8 +894,8 @@ class ThreadActivity : SimpleActivity() {
             scrollToBottomFab.setOnClickListener {
                 scrollToBottom()
             }
-            scrollToBottomFab.backgroundTintList = ColorStateList.valueOf(getBottomNavigationBackgroundColor())
-            scrollToBottomFab.applyColorFilter(textColor)
+            scrollToBottomFab.backgroundTintList = ColorStateList.valueOf(getColor(org.fossify.commons.R.color.escale_secondary_container))
+            scrollToBottomFab.applyColorFilter(getColor(org.fossify.commons.R.color.escale_on_secondary_container))
         }
 
         setupScheduleSendUi()
@@ -1002,10 +973,7 @@ class ThreadActivity : SimpleActivity() {
             binding.messageHolder.threadTypeMessage.text?.clear()
             binding.messageHolder.root.beGone()
             binding.shortCodeHolder.root.beVisible()
-            val textColor = getProperTextColor()
-            binding.shortCodeHolder.replyDisabledText.setTextColor(textColor)
             binding.shortCodeHolder.replyDisabledInfo.apply {
-                applyColorFilter(textColor)
                 setOnClickListener {
                     InvalidNumberDialog(
                         activity = this@ThreadActivity,
@@ -1029,6 +997,7 @@ class ThreadActivity : SimpleActivity() {
     private fun colorSelectedSim() {
         val sim = availableSIMCards.getOrNull(currentSIMCardIndex) ?: return
         binding.messageHolder.threadSelectSimIcon.applyColorFilter(getSimColor(sim.id))
+        binding.messageHolder.threadSelectSim.contentDescription = sim.label
     }
 
     @SuppressLint("MissingPermission")
@@ -1056,11 +1025,10 @@ class ThreadActivity : SimpleActivity() {
             }
 
             currentSIMCardIndex = getProperSimIndex(availableSIMs, numbers)
-            binding.messageHolder.threadSelectSimIcon.beVisible()
-            binding.messageHolder.threadSelectSimNumber.beVisible()
+            binding.messageHolder.threadSelectSim.beVisible()
 
             if (availableSIMCards.isNotEmpty()) {
-                binding.messageHolder.threadSelectSimIcon.setOnClickListener {
+                binding.messageHolder.threadSelectSim.setOnClickListener {
                     currentSIMCardIndex = (currentSIMCardIndex + 1) % availableSIMCards.size
                     val currentSIMCard = availableSIMCards[currentSIMCardIndex]
                     @SuppressLint("SetTextI18n")
@@ -1188,9 +1156,9 @@ class ThreadActivity : SimpleActivity() {
     }
 
     private fun showSelectedContacts() {
-        val views = ArrayList<View>()
+        binding.selectedContacts.removeAllViews()
         participants.forEach { contact ->
-            ItemSelectedContactBinding.inflate(layoutInflater).apply {
+            ItemSelectedContactBinding.inflate(layoutInflater, binding.selectedContacts, true).apply {
                 selectedContactName.text = contact.name
 
                 selectedContactRemove.setOnClickListener {
@@ -1198,10 +1166,8 @@ class ThreadActivity : SimpleActivity() {
                         removeSelectedContact(contact.rawId)
                     }
                 }
-                views.add(root)
             }
         }
-        showSelectedContact(views)
     }
 
     private fun addSelectedContact(contact: SimpleContact) {
@@ -1499,7 +1465,7 @@ class ThreadActivity : SimpleActivity() {
             if (threadTypeMessage.text!!.isNotEmpty() || (getAttachmentSelections().isNotEmpty() && !getAttachmentSelections().any { it.isPending })) {
                 threadSendMessage.isEnabled = true
                 threadSendMessage.isClickable = true
-                threadSendMessage.alpha = 0.9f
+                threadSendMessage.alpha = 1f
             } else {
                 threadSendMessage.isEnabled = false
                 threadSendMessage.isClickable = false
@@ -1658,58 +1624,6 @@ class ThreadActivity : SimpleActivity() {
 
     // show selected contacts, properly split to new lines when appropriate
     // based on https://stackoverflow.com/a/13505029/1967672
-    private fun showSelectedContact(views: ArrayList<View>) {
-        binding.selectedContacts.removeAllViews()
-        var newLinearLayout = LinearLayout(this)
-        newLinearLayout.layoutParams =
-            LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT)
-        newLinearLayout.orientation = LinearLayout.HORIZONTAL
-
-        val sideMargin =
-            (binding.selectedContacts.layoutParams as RelativeLayout.LayoutParams).leftMargin
-        val mediumMargin = resources.getDimension(org.fossify.commons.R.dimen.medium_margin).toInt()
-        val parentWidth = realScreenSize.x - sideMargin * 2
-        val firstRowWidth =
-            parentWidth - resources.getDimension(org.fossify.commons.R.dimen.normal_icon_size)
-                .toInt() + sideMargin / 2
-        var widthSoFar = 0
-        var isFirstRow = true
-
-        for (i in views.indices) {
-            val layout = LinearLayout(this)
-            layout.orientation = LinearLayout.HORIZONTAL
-            layout.gravity = Gravity.CENTER_HORIZONTAL or Gravity.BOTTOM
-            layout.layoutParams = LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)
-            views[i].measure(0, 0)
-
-            var params = LayoutParams(views[i].measuredWidth, LayoutParams.WRAP_CONTENT)
-            params.setMargins(0, 0, mediumMargin, 0)
-            layout.addView(views[i], params)
-            layout.measure(0, 0)
-            widthSoFar += views[i].measuredWidth + mediumMargin
-
-            val checkWidth = if (isFirstRow) firstRowWidth else parentWidth
-            if (widthSoFar >= checkWidth) {
-                isFirstRow = false
-                binding.selectedContacts.addView(newLinearLayout)
-                newLinearLayout = LinearLayout(this)
-                newLinearLayout.layoutParams =
-                    LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT)
-                newLinearLayout.orientation = LinearLayout.HORIZONTAL
-                params = LayoutParams(layout.measuredWidth, layout.measuredHeight)
-                params.topMargin = mediumMargin
-                newLinearLayout.addView(layout, params)
-                widthSoFar = layout.measuredWidth
-            } else {
-                if (!isFirstRow) {
-                    (layout.layoutParams as LayoutParams).topMargin = mediumMargin
-                }
-                newLinearLayout.addView(layout)
-            }
-        }
-        binding.selectedContacts.addView(newLinearLayout)
-    }
-
     private fun removeSelectedContact(id: Int) {
         participants =
             participants.filter { it.rawId != id }.toMutableList() as ArrayList<SimpleContact>
@@ -1834,7 +1748,8 @@ class ThreadActivity : SimpleActivity() {
         } else {
             R.string.sms
         }
-        binding.messageHolder.threadSendMessage.setText(stringId)
+        binding.messageHolder.threadMessageType.setText(stringId)
+        binding.messageHolder.threadSendMessage.contentDescription = getString(stringId)
     }
 
     private fun showScheduledMessageInfo(message: Message) {
@@ -1903,24 +1818,15 @@ class ThreadActivity : SimpleActivity() {
     }
 
     private fun setupScheduleSendUi() = binding.messageHolder.apply {
-        val textColor = getProperTextColor()
-        scheduledMessageHolder.background.applyColorFilter(getColor(org.fossify.commons.R.color.escale_outline_variant))
-        scheduledMessageIcon.applyColorFilter(textColor)
-        scheduledMessageButton.apply {
-            setTextColor(textColor)
-            setOnClickListener {
-                launchScheduleSendDialog(scheduledDateTime)
-            }
+        scheduledMessageButton.setOnClickListener {
+            launchScheduleSendDialog(scheduledDateTime)
         }
 
-        discardScheduledMessage.apply {
-            applyColorFilter(textColor)
-            setOnClickListener {
-                hideScheduleSendUi()
-                if (scheduledMessage != null) {
-                    cancelScheduledMessageAndRefresh(scheduledMessage!!.id)
-                    scheduledMessage = null
-                }
+        discardScheduledMessage.setOnClickListener {
+            hideScheduleSendUi()
+            if (scheduledMessage != null) {
+                cancelScheduledMessageAndRefresh(scheduledMessage!!.id)
+                scheduledMessage = null
             }
         }
     }
@@ -1948,17 +1854,8 @@ class ThreadActivity : SimpleActivity() {
     }
 
     private fun updateSendButtonDrawable() {
-        val drawableResId = if (isScheduledMessage) {
-            R.drawable.ic_schedule_send_vector
-        } else {
-            R.drawable.ic_send_vector
-        }
-        ResourcesCompat.getDrawable(resources, drawableResId, theme)?.apply {
-            applyColorFilter(getColor(org.fossify.commons.R.color.escale_on_primary))
-            binding.messageHolder.threadSendMessage.setCompoundDrawablesWithIntrinsicBounds(
-                null, this, null, null
-            )
-        }
+        val icon = if (isScheduledMessage) R.drawable.ic_schedule_send_vector else R.drawable.ic_send_vector
+        binding.messageHolder.threadSendMessage.setImageResource(icon)
     }
 
     private fun buildScheduledMessage(text: String, subscriptionId: Int, messageId: Long): Message {
@@ -1996,34 +1893,6 @@ class ThreadActivity : SimpleActivity() {
     }
 
     private fun setupAttachmentPickerView() = binding.messageHolder.attachmentPicker.apply {
-        val iconBackground = getColor(org.fossify.commons.R.color.escale_secondary_container)
-        val iconColor = getColor(org.fossify.commons.R.color.escale_on_secondary_container)
-        arrayOf(
-            choosePhotoIcon,
-            chooseVideoIcon,
-            takePhotoIcon,
-            recordVideoIcon,
-            recordAudioIcon,
-            pickFileIcon,
-            pickContactIcon,
-            scheduleMessageIcon
-        ).forEach { icon ->
-            icon.background.applyColorFilter(iconBackground)
-            icon.applyColorFilter(iconColor)
-        }
-
-        val textColor = getProperTextColor()
-        arrayOf(
-            choosePhotoText,
-            chooseVideoText,
-            takePhotoText,
-            recordVideoText,
-            recordAudioText,
-            pickFileText,
-            pickContactText,
-            scheduleMessageText
-        ).forEach { it.setTextColor(textColor) }
-
         choosePhoto.setOnClickListener {
             launchGetContentIntent(arrayOf("image/*"), PICK_PHOTO_INTENT)
         }
@@ -2055,16 +1924,14 @@ class ThreadActivity : SimpleActivity() {
     }
 
     private fun showAttachmentPicker() {
-        binding.messageHolder.attachmentPickerDivider.showWithAnimation()
         binding.messageHolder.attachmentPickerHolder.showWithAnimation()
         animateAttachmentButton(rotation = -135f)
     }
 
     private fun hideAttachmentPicker() {
-        binding.messageHolder.attachmentPickerDivider.beGone()
         binding.messageHolder.attachmentPickerHolder.apply {
             beGone()
-            updateLayoutParams<ConstraintLayout.LayoutParams> {
+            updateLayoutParams {
                 height = config.keyboardHeight
             }
         }
