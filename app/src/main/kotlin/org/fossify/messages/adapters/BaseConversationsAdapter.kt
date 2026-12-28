@@ -23,6 +23,8 @@ import org.fossify.messages.activities.SimpleActivity
 import org.fossify.messages.databinding.ItemConversationBinding
 import org.fossify.messages.extensions.config
 import org.fossify.messages.extensions.getAllDrafts
+import org.fossify.messages.helpers.SMALL_TEXT_SCALE
+import org.fossify.messages.helpers.SUMMARY_TEXT_SCALE
 import org.fossify.messages.models.Conversation
 
 @Suppress("LeakingThis")
@@ -141,7 +143,7 @@ abstract class BaseConversationsAdapter(
         ItemConversationBinding.bind(view).apply {
             val smsDraft = drafts[conversation.threadId]
             draftIndicator.beVisibleIf(!smsDraft.isNullOrEmpty())
-            draftIndicator.setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * SUMMARY_SCALE)
+            draftIndicator.setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * SUMMARY_TEXT_SCALE)
 
             pinIndicator.beVisibleIf(
                 activity.config.pinnedConversations.contains(conversation.threadId.toString())
@@ -156,7 +158,7 @@ abstract class BaseConversationsAdapter(
 
             conversationBodyShort.apply {
                 text = smsDraft ?: conversation.snippet
-                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * SUMMARY_SCALE)
+                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * SUMMARY_TEXT_SCALE)
             }
 
             conversationDate.apply {
@@ -166,7 +168,7 @@ abstract class BaseConversationsAdapter(
                     showCurrentYear = false
                 )
 
-                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * DATE_SCALE)
+                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * SMALL_TEXT_SCALE)
             }
 
             val isUnread = !conversation.read
@@ -237,7 +239,5 @@ abstract class BaseConversationsAdapter(
 
     companion object {
         private const val MAX_UNREAD_BADGE_COUNT = 99
-        private const val SUMMARY_SCALE = 0.875f
-        private const val DATE_SCALE = 0.75f
     }
 }

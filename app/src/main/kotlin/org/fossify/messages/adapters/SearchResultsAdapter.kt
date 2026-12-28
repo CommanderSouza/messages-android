@@ -12,6 +12,8 @@ import org.fossify.commons.helpers.SimpleContactsHelper
 import org.fossify.commons.views.MyRecyclerView
 import org.fossify.messages.activities.SimpleActivity
 import org.fossify.messages.databinding.ItemSearchResultBinding
+import org.fossify.messages.helpers.SMALL_TEXT_SCALE
+import org.fossify.messages.helpers.SUMMARY_TEXT_SCALE
 import org.fossify.messages.models.SearchResult
 
 class SearchResultsAdapter(
@@ -75,12 +77,12 @@ class SearchResultsAdapter(
 
             searchResultSnippet.apply {
                 text = searchResult.snippet.highlightTextPart(textToHighlight, properPrimaryColor)
-                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * 0.875f)
+                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * SUMMARY_TEXT_SCALE)
             }
 
             searchResultDate.apply {
                 text = searchResult.date
-                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * 0.75f)
+                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * SMALL_TEXT_SCALE)
             }
 
             SimpleContactsHelper(activity).loadContactImage(searchResult.photoUri, searchResultImage, searchResult.title)

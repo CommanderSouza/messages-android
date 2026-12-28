@@ -21,6 +21,7 @@ import org.fossify.messages.R
 import org.fossify.messages.activities.SimpleActivity
 import org.fossify.messages.databinding.ItemVcardContactBinding
 import org.fossify.messages.databinding.ItemVcardContactPropertyBinding
+import org.fossify.messages.helpers.SUMMARY_TEXT_SCALE
 import org.fossify.messages.models.VCardPropertyWrapper
 import org.fossify.messages.models.VCardWrapper
 
@@ -153,7 +154,7 @@ class VCardViewerAdapter(
                 itemVcardPropertySubtitle.apply {
                     text = item.type
                     beVisibleIf(item.type.isNotEmpty())
-                    setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * 0.875f)
+                    setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * SUMMARY_TEXT_SCALE)
                 }
                 itemVcardPropertyIcon.setImageResource(iconOf(item.property))
                 root.setOnClickListener {

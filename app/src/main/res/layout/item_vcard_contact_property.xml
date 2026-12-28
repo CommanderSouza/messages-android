@@ -9,6 +9,7 @@
 
     <ImageView
         android:id="@+id/item_vcard_property_icon"
+        android:contentDescription="@null"
         style="@style/EscaleRowIcon"
         android:layout_marginStart="@dimen/medium_margin"
         android:layout_marginEnd="@dimen/big_margin"

@@ -13,6 +13,7 @@ import org.fossify.commons.helpers.SimpleContactsHelper
 import org.fossify.commons.models.SimpleContact
 import org.fossify.commons.views.MyRecyclerView
 import org.fossify.messages.activities.SimpleActivity
+import org.fossify.messages.helpers.SUMMARY_TEXT_SCALE
 
 class ContactsAdapter(
     activity: SimpleActivity, var contacts: ArrayList<SimpleContact>, recyclerView: MyRecyclerView, itemClick: (Any) -> Unit
@@ -71,7 +72,7 @@ class ContactsAdapter(
 
             itemContactNumber.apply {
                 text = TextUtils.join(", ", contact.phoneNumbers.map { it.normalizedNumber })
-                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * 0.875f)
+                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * SUMMARY_TEXT_SCALE)
             }
 
             SimpleContactsHelper(activity).loadContactImage(contact.photoUri, itemContactImage, contact.name)

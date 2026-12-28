@@ -21,7 +21,6 @@
         <item name="android:layout_width">@dimen/fab_size</item>
         <item name="android:layout_height">@dimen/normal_icon_size</item>
         <item name="android:layout_gravity">center_horizontal</item>
-        <item name="android:contentDescription">@null</item>
     </style>
 
     <style name="AttachmentChoiceText">

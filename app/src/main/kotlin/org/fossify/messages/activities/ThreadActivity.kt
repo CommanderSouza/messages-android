@@ -894,7 +894,8 @@ class ThreadActivity : SimpleActivity() {
             scrollToBottomFab.setOnClickListener {
                 scrollToBottom()
             }
-            scrollToBottomFab.backgroundTintList = ColorStateList.valueOf(getColor(org.fossify.commons.R.color.escale_secondary_container))
+            scrollToBottomFab.backgroundTintList =
+                ColorStateList.valueOf(getColor(org.fossify.commons.R.color.escale_secondary_container))
             scrollToBottomFab.applyColorFilter(getColor(org.fossify.commons.R.color.escale_on_secondary_container))
         }
 

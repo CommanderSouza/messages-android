@@ -117,3 +117,7 @@ fun generateStableId(type: Int, key: Long): Long {
     require(type in 0 until (1 shl THREAD_TYPE_BITS))
     return (type.toLong() shl THREAD_TYPE_SHIFT) or (key and THREAD_KEY_MASK)
 }
+
+/** The texts of a row next to its title, whose size is the one of the settings. */
+const val SUMMARY_TEXT_SCALE = 0.875f
+const val SMALL_TEXT_SCALE = 0.75f

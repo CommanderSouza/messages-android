@@ -64,6 +64,7 @@ class BubbleGroups(private val list: RecyclerView, private val adapter: ThreadAd
         } else {
             floatArrayOf(outer, outer, top, top, inner, inner, outer, outer)
         }
-        setColor(list.context.getColor(if (received) CommonsR.color.escale_surface_bright else CommonsR.color.escale_primary))
+        val color = if (received) CommonsR.color.escale_surface_bright else CommonsR.color.escale_primary
+        setColor(list.context.getColor(color))
     }
 }

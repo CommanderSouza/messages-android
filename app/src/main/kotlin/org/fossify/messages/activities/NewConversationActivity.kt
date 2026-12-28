@@ -120,7 +120,8 @@ class NewConversationActivity : SimpleActivity() {
         }
 
         val properPrimaryColor = getProperPrimaryColor()
-        binding.contactsLetterFastscroller.textColor = getColor(org.fossify.commons.R.color.escale_on_surface_variant).getColorStateList()
+        binding.contactsLetterFastscroller.textColor =
+            getColor(org.fossify.commons.R.color.escale_on_surface_variant).getColorStateList()
         binding.contactsLetterFastscroller.pressedTextColor = properPrimaryColor
         binding.contactsLetterFastscrollerThumb.setupWithFastScroller(binding.contactsLetterFastscroller)
         binding.contactsLetterFastscrollerThumb.textColor = getColor(org.fossify.commons.R.color.escale_on_primary)

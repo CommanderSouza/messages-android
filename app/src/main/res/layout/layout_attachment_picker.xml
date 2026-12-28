@@ -22,6 +22,7 @@
 
         <ImageView
             style="@style/AttachmentChoiceIcon"
+            android:contentDescription="@null"
             android:src="@drawable/ic_image_vector" />
 
         <TextView
@@ -36,6 +37,7 @@
 
         <ImageView
             style="@style/AttachmentChoiceIcon"
+            android:contentDescription="@null"
             android:src="@drawable/ic_video_camera_vector" />
 
         <TextView
@@ -50,6 +52,7 @@
 
         <ImageView
             style="@style/AttachmentChoiceIcon"
+            android:contentDescription="@null"
             android:src="@drawable/ic_camera_vector" />
 
         <TextView
@@ -64,6 +67,7 @@
 
         <ImageView
             style="@style/AttachmentChoiceIcon"
+            android:contentDescription="@null"
             android:src="@drawable/ic_videocam_vector" />
 
         <TextView
@@ -78,6 +82,7 @@
 
         <ImageView
             style="@style/AttachmentChoiceIcon"
+            android:contentDescription="@null"
             android:src="@drawable/ic_microphone_vector" />
 
         <TextView
@@ -92,6 +97,7 @@
 
         <ImageView
             style="@style/AttachmentChoiceIcon"
+            android:contentDescription="@null"
             android:src="@drawable/ic_document_vector" />
 
         <TextView
@@ -106,6 +112,7 @@
 
         <ImageView
             style="@style/AttachmentChoiceIcon"
+            android:contentDescription="@null"
             android:src="@drawable/ic_person_vector" />
 
         <TextView
@@ -120,6 +127,7 @@
 
         <ImageView
             style="@style/AttachmentChoiceIcon"
+            android:contentDescription="@null"
             android:src="@drawable/ic_clock_vector" />
 
         <TextView

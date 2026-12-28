@@ -72,6 +72,7 @@ import org.fossify.messages.extensions.launchViewIntent
 import org.fossify.messages.extensions.startContactDetailsIntent
 import org.fossify.messages.extensions.subscriptionManagerCompat
 import org.fossify.messages.helpers.EXTRA_VCARD_URI
+import org.fossify.messages.helpers.SMALL_TEXT_SCALE
 import org.fossify.messages.helpers.THREAD_DATE_TIME
 import org.fossify.messages.helpers.THREAD_RECEIVED_MESSAGE
 import org.fossify.messages.helpers.THREAD_SENT_MESSAGE
@@ -105,7 +106,6 @@ class ThreadAdapter(
 
     companion object {
         private const val MAX_MEDIA_HEIGHT_RATIO = 3
-        private const val SMALL_SCALE = 0.75f
         private const val SIM_BITS = 21
         private const val SIM_MASK = (1L shl SIM_BITS) - 1
     }
@@ -577,7 +577,7 @@ class ThreadAdapter(
                     hideTimeOnOtherDays = false,
                     showCurrentYear = false
                 )
-                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * SMALL_SCALE)
+                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * SMALL_TEXT_SCALE)
             }
 
             threadSimIcon.beVisibleIf(hasMultipleSIMCards)
@@ -597,11 +597,12 @@ class ThreadAdapter(
 
     private fun setupThreadError(view: View) {
         val binding = ItemThreadErrorBinding.bind(view)
-        binding.threadError.setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * SMALL_SCALE)
+        binding.threadError.setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * SMALL_TEXT_SCALE)
     }
 
     private fun setupThreadSending(view: View) {
-        ItemThreadSendingBinding.bind(view).threadSending.setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * SMALL_SCALE)
+        ItemThreadSendingBinding.bind(view).threadSending
+            .setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * SMALL_TEXT_SCALE)
     }
 
     override fun onViewRecycled(holder: ViewHolder) {
