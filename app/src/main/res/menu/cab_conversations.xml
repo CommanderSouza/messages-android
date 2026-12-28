@@ -41,36 +41,43 @@
         app:showAsAction="ifRoom" />
     <item
         android:id="@+id/cab_mark_as_read"
+        android:icon="@drawable/sym_mark_chat_read"
         android:showAsAction="never"
         android:title="@string/mark_as_read"
         app:showAsAction="never" />
     <item
         android:id="@+id/cab_mark_as_unread"
+        android:icon="@drawable/sym_mark_chat_unread"
         android:showAsAction="never"
         android:title="@string/mark_as_unread"
         app:showAsAction="never" />
     <item
         android:id="@+id/cab_add_number_to_contact"
+        android:icon="@drawable/ic_add_person_vector"
         android:showAsAction="never"
         android:title="@string/add_number_to_contact"
         app:showAsAction="never" />
     <item
         android:id="@+id/cab_copy_number"
+        android:icon="@drawable/ic_copy_vector"
         android:showAsAction="never"
         android:title="@string/copy_number_to_clipboard"
         app:showAsAction="never" />
     <item
         android:id="@+id/cab_rename_conversation"
+        android:icon="@drawable/ic_edit_vector"
         android:showAsAction="never"
         android:title="@string/rename_conversation"
         app:showAsAction="never" />
     <item
         android:id="@+id/cab_conversation_details"
+        android:icon="@drawable/ic_info_vector"
         android:showAsAction="never"
         android:title="@string/conversation_details"
         app:showAsAction="never" />
     <item
         android:id="@+id/cab_block_number"
+        android:icon="@drawable/ic_block_vector"
         android:showAsAction="never"
         android:title="@string/block_number"
         app:showAsAction="never" />

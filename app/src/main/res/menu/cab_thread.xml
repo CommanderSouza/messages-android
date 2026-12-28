@@ -29,11 +29,13 @@
         app:showAsAction="always" />
     <item
         android:id="@+id/cab_forward_message"
+        android:icon="@drawable/sym_forward"
         android:showAsAction="never"
         android:title="@string/forward_message"
         app:showAsAction="never" />
     <item
         android:id="@+id/cab_select_text"
+        android:icon="@drawable/sym_text_select_start"
         android:showAsAction="never"
         android:title="@string/select_text"
         app:showAsAction="never" />
